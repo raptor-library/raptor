@@ -127,6 +127,9 @@ install(
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/raptor)
 
 if(ENABLE_UNIT_TESTS)
+    if (WITH_HIP AND WITH_MPI)
+        set(TEST_COMM_SIZE "2" CACHE STRING "Number of MPI ranks for parallel GPU tests")
+    endif()
     add_subdirectory(tests)
     add_subdirectory(core/tests)
     add_subdirectory(util/tests)
