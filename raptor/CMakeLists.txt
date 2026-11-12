@@ -49,6 +49,11 @@ endif()
 
 target_compile_features(raptor PUBLIC cxx_std_17)
 
+if (WITH_HIP)
+    target_compile_definitions(raptor PUBLIC USING_HIP)
+    target_link_libraries(raptor PUBLIC hip::host roc::rocsparse roc::rocblas)
+endif()
+
 target_include_directories(raptor
   PUBLIC
   $<INSTALL_INTERFACE:include>

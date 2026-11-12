@@ -2,6 +2,12 @@
 
 include(CMakeFindDependencyMacro)
 
+if(@WITH_HIP@)
+  find_dependency(hip CONFIG)
+  find_dependency(rocsparse CONFIG)
+  find_dependency(rocblas CONFIG)
+endif()
+
 if(@WITH_MPI@)
   find_dependency(MPI COMPONENTS CXX)
 endif()
