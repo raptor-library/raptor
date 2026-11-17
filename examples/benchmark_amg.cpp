@@ -10,6 +10,9 @@
 #include "clear_cache.hpp"
 
 #include "raptor/raptor.hpp"
+#ifdef USING_MFEM
+#include "raptor/external/mfem_wrapper.hpp"
+#endif
 
 using namespace raptor;
 
@@ -121,7 +124,7 @@ int main(int argc, char* argv[])
                         seq_refines, par_refines);
                 break;
             case 3:
-                A = mfem_adaptive_laplacian(x, b, mesh_file, order);
+                A = mfem_adaptive_laplacian(x, b, mesh_file, order, max_dofs);
                 x.set_const_value(1.0);
                 A->mult(x, b);
                 x.set_const_value(0.0);

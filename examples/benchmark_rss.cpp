@@ -21,7 +21,7 @@
 #include "raptor/krylov/par_cg.hpp"
 
 #ifdef USING_MFEM
-  #include "raptorexternal/mfem_wrapper.hpp"
+  #include "raptor/external/mfem_wrapper.hpp"
 #endif
 
 using namespace raptor;
@@ -164,8 +164,10 @@ int main(int argc, char *argv[])
                 break;
             case 4:
                 A = mfem_dg_diffusion(x, b, mesh_file, order, seq_refines, par_refines);
+                break;
             case 5:
                 A = mfem_dg_elasticity(x, b, &num_variables, mesh_file, order, seq_refines, par_refines);
+                break;
         }                
     }
 #endif

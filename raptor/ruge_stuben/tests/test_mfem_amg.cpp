@@ -122,21 +122,21 @@ TEST(TestHypreAgg, TestsInRuge_Stuben)
         ParCSRMatrix* S = Al->strength(Classical, strong_threshold);
 //        compareS(S, S_h);
 
-        int* CF_marker;
+        hypre_IntArray* CF_marker = NULL;
         std::vector<int> states;
         std::vector<int> off_proc_states;
         hypre_BoomerAMGCoarsenPMIS(S_h, A_h, 0, 0, &CF_marker);
         split_pmis(S, states, off_proc_states, false, weights);
         compare_states(Al->local_num_rows, states, CF_marker);
 
-        int* coarse_dof_func = NULL;
-        int* coarse_pnts_global = NULL;
+        hypre_IntArray* coarse_dof_func = NULL;
+        HYPRE_BigInt coarse_pnts_global[2];
         hypre_ParCSRMatrix* P_h;
         int local_num_vars = hypre_CSRMatrixNumRows(hypre_ParCSRMatrixDiag(A_h));
         hypre_BoomerAMGCoarseParms(MPI_COMM_WORLD, local_num_vars, 1,
-                NULL, CF_marker, &coarse_dof_func, &coarse_pnts_global);
-        hypre_BoomerAMGBuildExtPIInterp(A_h, CF_marker, S_h, coarse_pnts_global,
-                1, NULL, 0, 0.3, 0, NULL, &P_h);
+                NULL, CF_marker, &coarse_dof_func, coarse_pnts_global);
+        hypre_BoomerAMGBuildExtPIInterp(A_h, hypre_IntArrayData(CF_marker), S_h,
+                coarse_pnts_global, 1, NULL, 0, 0.3, 0, &P_h);
         ParCSRMatrix* P = extended_interpolation(Al, S, states, off_proc_states, 0.3);
         compare(P, P_h);
 
@@ -150,7 +150,7 @@ TEST(TestHypreAgg, TestsInRuge_Stuben)
         hypre_ParCSRMatrixDestroy(P_h);
         hypre_ParCSRMatrixDestroy(S_h);
         HYPRE_IJMatrixDestroy(Al_ij);
-        delete[] CF_marker;
+        hypre_IntArrayDestroy(CF_marker);
 
         delete Ac;
         delete P_csc;

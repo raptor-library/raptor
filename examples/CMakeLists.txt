@@ -74,3 +74,14 @@ if (WITH_MPI)
         target_link_libraries(benchmark_par_bsr_amg_linear_elasticity raptor::mfem_wrapper ${MPI_LIBRARIES})
     endif()
 endif()
+
+# Examples with optional MFEM test problems (#ifdef USING_MFEM)
+if (WITH_MFEM)
+    foreach(ex benchmark_amg benchmark_matops benchmark_par_spmv
+            benchmark_reader benchmark_rss benchmark_setup_sweeps
+            benchmark_tap_amg benchmark_tap_spgemm benchmark_tap_spmv
+            model_tap_steps profile_tap_amg profile_tap_rss profile_tap_sas
+            profile_tap_spgemm profile_tap_steps)
+        target_link_libraries(${ex} raptor::mfem_wrapper)
+    endforeach()
+endif()

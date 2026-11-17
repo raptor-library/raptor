@@ -8,10 +8,13 @@
 using namespace mfem;
 
 // Create an MFEM Linear Elasticity Matrix and convert to Raptor format
-raptor::ParCSRMatrix* raptor::mfem_adaptive_laplacian(raptor::ParVector& x_raptor, 
-        raptor::ParVector& b_raptor, const char* mesh_file, int order, 
+raptor::ParCSRMatrix* raptor::mfem_adaptive_laplacian(raptor::ParVector& x_raptor,
+        raptor::ParVector& b_raptor, const char* mesh_file, int order,
         int max_dofs, RAPtor_MPI_Comm comm)
 {
+    // initialize hypre first
+    mfem::Hypre::Init();
+
     int rank, num_procs;
     RAPtor_MPI_Comm_rank(comm, &rank);
     RAPtor_MPI_Comm_size(comm, &num_procs);
@@ -22,7 +25,7 @@ raptor::ParCSRMatrix* raptor::mfem_adaptive_laplacian(raptor::ParVector& x_rapto
 
     Mesh* mesh;
     raptor::ParCSRMatrix* A_raptor = NULL;
- 
+
     mesh = new Mesh(mesh_file, 1, 1);
     mesh_dim = mesh->Dimension();
     space_dim = mesh->SpaceDimension();
@@ -69,7 +72,6 @@ raptor::ParCSRMatrix* raptor::mfem_adaptive_laplacian(raptor::ParVector& x_rapto
     ThresholdRefiner refiner(estimator);
     refiner.SetTotalErrorFraction(0.7);
 
-    max_dofs = 10000000;
     while(1)
     {
         a.Assemble();
@@ -131,5 +133,3 @@ raptor::ParCSRMatrix* raptor::mfem_adaptive_laplacian(raptor::ParVector& x_rapto
 
     return A_raptor;
 }
-
-
