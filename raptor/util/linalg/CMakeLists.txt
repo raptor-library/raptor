@@ -44,6 +44,8 @@ if (WITH_HIP)
         list(APPEND hip_linalg_SOURCES util/linalg/par_hip_spmm.cpp)
         list(APPEND hip_linalg_HEADERS util/linalg/par_hip_vector.hpp)
         list(APPEND hip_linalg_SOURCES util/linalg/par_hip_vector.cpp)
+        list(APPEND hip_linalg_HEADERS util/linalg/par_hip_a_orthonormalize.hpp)
+        list(APPEND hip_linalg_SOURCES util/linalg/par_hip_a_orthonormalize.cpp)
     endif()
 endif()
 

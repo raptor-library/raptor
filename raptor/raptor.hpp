@@ -29,6 +29,7 @@
         #include "util/linalg/par_hip_spmv.hpp"
         #include "util/linalg/par_hip_spmm.hpp"
         #include "util/linalg/par_hip_vector.hpp"
+        #include "util/linalg/par_hip_a_orthonormalize.hpp"
     #endif
 #endif
 #ifndef NO_MPI
