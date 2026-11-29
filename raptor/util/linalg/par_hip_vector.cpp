@@ -5,6 +5,7 @@
 #include "par_hip_vector.hpp"
 #include "raptor/core/hip_error.hpp"
 #include "raptor/core/mpi_types.hpp"
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
@@ -70,5 +71,41 @@ double par_hip_inner_product(const double* x, const double* y, int n,
     RAPtor_MPI_Allreduce(RAPtor_MPI_IN_PLACE, &inner_prod, 1,
             RAPtor_MPI_DOUBLE, RAPtor_MPI_SUM, RAPtor_MPI_COMM_WORLD);
     return inner_prod;
+}
+
+void par_hip_split(const double* r, ParHipMultiVectorView W, hipStream_t stream)
+{
+    const int rows = W.local.rows;
+    const int t = W.local.cols;
+    if (rows == 0) return;
+
+    if (t == 1)
+    {
+        hip_copy(W.local.data, r, rows, stream);
+        return;
+    }
+
+    HIP_CHECK(hipMemsetAsync(W.local.data, 0, static_cast<std::size_t>(rows) * t * sizeof(double), stream));
+
+    const int base = W.global_rows / t;
+    const int extra = W.global_rows % t;
+    const int first_global_row = W.first_global_row;
+    const int last_gloabl_row = first_global_row + rows;
+
+    int group_begin = 0;
+    for (int col = 0; col < t; ++col)
+    {
+        const int group_end = group_begin + base + (col < extra ? 1 : 0);
+        const int begin = std::max(group_begin, first_global_row);
+        const int end = std::min(group_end, last_gloabl_row);
+
+        if (begin < end)
+        {
+            const int offset = begin - first_global_row; // local row start
+            double* column = W.local.data + static_cast<std::size_t>(col) * rows;
+            hip_copy(column + offset, r + offset, end - begin, stream);
+        }
+        group_begin = group_end;
+    }
 }
 } // namespace raptor

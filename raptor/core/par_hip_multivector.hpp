@@ -20,19 +20,24 @@ namespace raptor
  *****    View of the rank's local rows for every column
  ***** global_rows : int
  *****    Total number of scalar rows across all ranks
+ ***** first_global_row : int
+ *****    Global index of the start of this rank's row range
  *****
  **************************************************************/
 struct ParHipMultiVectorView
 {
     HipMultiVectorView local;
     int global_rows = 0;
+    int first_global_row = 0;
     ParHipMultiVectorView() = default;
 
-    ParHipMultiVectorView(HipMultiVectorView local_view, int total_rows)
-        : local(local_view), global_rows(total_rows)
+    ParHipMultiVectorView(HipMultiVectorView local_view, int total_rows, int first_row)
+        : local(local_view), global_rows(total_rows), first_global_row(first_row)
     {
         if (local.rows < 0 || global_rows < local.rows)
             throw std::invalid_argument("Invalid multivector row counts");
+        if (first_global_row < 0 || first_global_row > global_rows - local.rows)
+            throw std::invalid_argument("Invalid multivector first global row");
     }
 };
 }

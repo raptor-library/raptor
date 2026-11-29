@@ -27,5 +27,10 @@ double par_hip_norm(const double* x, int n, rocblas_handle handle);
 // global dot product
 double par_hip_inner_product(const double* x, const double* y, int n,
         rocblas_handle handle);
+
+// Split the local r across columns evenly to fill W
+// If #rank = #cols, then rank ownership doesnt change
+void par_hip_split(const double* r, ParHipMultiVectorView W, hipStream_t stream);
+
 } // namespace raptor
 #endif
