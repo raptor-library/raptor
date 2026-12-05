@@ -4,8 +4,8 @@
 
 #include "par_hip_matrix.hpp"
 #include "hip_error.hpp"
-#include "par_matrix.hpp"
-#include "comm_pkg.hpp"
+#include "raptor/core/par_matrix.hpp"
+#include "raptor/core/comm_pkg.hpp"
 
 namespace raptor
 {
@@ -13,6 +13,7 @@ void upload_hip_matrix(ParCSRMatrix& host, ParHipCSRMatrix& device)
 {
     device.global_num_rows = host.global_num_rows;
     device.global_num_cols = host.global_num_cols;
+    device.first_global_row = host.partition->first_local_row;
     upload_hip_matrix(static_cast<CSRMatrix&>(*host.on_proc), device.on_proc);
     upload_hip_matrix(static_cast<CSRMatrix&>(*host.off_proc), device.off_proc);
 

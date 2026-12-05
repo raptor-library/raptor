@@ -5,7 +5,7 @@
 #define RAPTOR_UTIL_PAR_HIP_A_ORTHONORMALIZE_HPP
 
 #include "raptor/core/mpi_types.hpp"
-#include "raptor/core/par_hip_multivector.hpp"
+#include "raptor/core/hip/par_hip_multivector.hpp"
 #include <rocblas/rocblas.h>
 
 namespace raptor

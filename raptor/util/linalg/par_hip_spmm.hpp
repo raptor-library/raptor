@@ -4,8 +4,8 @@
 #ifndef RAPTOR_UTIL_PAR_HIP_SPMM_HPP
 #define RAPTOR_UTIL_PAR_HIP_SPMM_HPP
 
-#include "raptor/core/par_hip_matrix.hpp"
-#include "raptor/core/par_hip_multivector.hpp"
+#include "raptor/core/hip/par_hip_matrix.hpp"
+#include "raptor/core/hip/par_hip_multivector.hpp"
 #include <rocblas/rocblas.h>
 
 namespace raptor

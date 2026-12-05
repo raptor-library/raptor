@@ -6,7 +6,7 @@
 
 #include <vector>
 #include <rocblas/rocblas.h>
-#include "raptor/core/par_hip_matrix.hpp"
+#include "raptor/core/hip/par_hip_matrix.hpp"
 
 namespace raptor
 {

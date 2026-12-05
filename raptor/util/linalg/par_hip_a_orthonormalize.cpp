@@ -3,7 +3,7 @@
 
 #include "par_hip_a_orthonormalize.hpp"
 #include "hip_vector.hpp"
-#include "raptor/core/hip_error.hpp"
+#include "raptor/core/hip/hip_error.hpp"
 #include <rocsolver/rocsolver.h>
 
 namespace raptor

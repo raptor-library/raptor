@@ -25,6 +25,8 @@ class ParCSRMatrix;
  *****    Number of rows in the global matrix
  ***** global_num_cols : int
  *****    Number of columns in the global matrix
+ ***** first_global_row : int
+ *****    Global index of the first local row
  ***** on_proc : HipCSRMatrix
  *****    Local matrix block with columns indexing the local vector
  ***** off_proc : HipCSRMatrix
@@ -49,6 +51,7 @@ struct ParHipCSRMatrix
 {
     int global_num_rows = 0;
     int global_num_cols = 0;
+    int first_global_row = 0;
 
     HipCSRMatrix on_proc;
     HipCSRMatrix off_proc;

@@ -3,7 +3,7 @@
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
 #include "raptor/external/mfem_wrapper.hpp"
-#include "raptor/core/hip_error.hpp"
+#include "raptor/core/hip/hip_error.hpp"
 #include "raptor_mfem_config.hpp"
 #include <algorithm>
 #include <cmath>

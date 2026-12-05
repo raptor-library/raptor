@@ -19,7 +19,7 @@ else()
         )
 endif()
 
-add_library(raptor ${core_SOURCES} ${core_HEADERS}
+add_library(raptor ${core_SOURCES} ${core_HEADERS} ${hip_core_HEADERS}
 	${gallery_SOURCES} ${gallery_HEADERS} ${ext_gallery_HEADERS}
 	${util_SOURCES} ${util_HEADERS} ${root_util_HEADERS}
 	${par_SOURCES} strength.cpp
@@ -52,6 +52,9 @@ target_compile_features(raptor PUBLIC cxx_std_17)
 if (WITH_HIP)
     target_compile_definitions(raptor PUBLIC USING_HIP)
     target_link_libraries(raptor PUBLIC hip::host roc::rocsparse roc::rocblas)
+    if (WITH_MPI)
+        target_link_libraries(raptor PRIVATE roc::rocsolver)
+    endif()
 endif()
 
 target_include_directories(raptor
@@ -66,6 +69,9 @@ install(TARGETS raptor
   DESTINATION ${CMAKE_INSTALL_LIBDIR})
 install(FILES raptor.hpp DESTINATION "include/raptor")
 install(FILES ${core_HEADERS} DESTINATION "include/raptor/core")
+if (WITH_HIP)
+    install(FILES ${hip_core_HEADERS} DESTINATION "include/raptor/core/hip")
+endif()
 install(FILES ${gallery_HEADERS}  DESTINATION "include/raptor/gallery")
 install(FILES ${ext_gallery_HEADERS} DESTINATION "include/raptor/gallery/external")
 install(FILES ${util_HEADERS} DESTINATION "include/raptor/util/linalg")

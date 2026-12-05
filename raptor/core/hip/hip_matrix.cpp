@@ -4,7 +4,7 @@
 
 #include "hip_matrix.hpp"
 #include "hip_error.hpp"
-#include "matrix.hpp"
+#include "raptor/core/matrix.hpp"
 
 namespace raptor
 {
