@@ -10,9 +10,9 @@
 
 namespace raptor
 {
-// Parallel B = alpha*A*X + beta*B in column-major storage
+// Updates B's column-major device buffer in place with B = alpha*A*X + beta*B.
 void par_hip_spmm(double alpha, ParHipCSRMatrix& A, const ParHipMultiVectorView& X,
-        double beta, const ParHipMultiVectorView& B, rocsparse_handle sparse_handle,
+        double beta, ParHipMultiVectorView B, rocsparse_handle sparse_handle,
         rocblas_handle blas_handle);
 
 // Parallel R = B - A*X for nrhs packed column-major vectors

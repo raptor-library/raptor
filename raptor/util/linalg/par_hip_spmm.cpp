@@ -23,7 +23,7 @@ bool matches_shape(const ParHipMultiVectorView& v, int global_rows, int local_ro
 }
 
 void par_hip_spmm(double alpha, ParHipCSRMatrix& A, const ParHipMultiVectorView& X,
-        double beta, const ParHipMultiVectorView& B, rocsparse_handle sparse_handle,
+        double beta, ParHipMultiVectorView B, rocsparse_handle sparse_handle,
         rocblas_handle blas_handle)
 {
     const int nrhs = X.local.cols;
