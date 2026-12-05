@@ -5,7 +5,7 @@
 #ifndef RAPTOR_UTIL_HIP_VECTOR_HPP
 #define RAPTOR_UTIL_HIP_VECTOR_HPP
 
-#include "raptor/core/hip_multivector.hpp"
+#include "raptor/core/hip/hip_multivector.hpp"
 #include <cstddef>
 #include <hip/hip_runtime_api.h>
 #include <rocblas/rocblas.h>

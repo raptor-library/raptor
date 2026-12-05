@@ -33,12 +33,18 @@ else ()
 endif()
 
 if (WITH_HIP)
-    set(hip_core_SOURCES core/hip_matrix.cpp)
-    set(hip_core_HEADERS core/hip_matrix.hpp core/hip_error.hpp core/hip_multivector.hpp)
+    set(hip_core_SOURCES core/hip/hip_matrix.cpp)
+    set(hip_core_HEADERS
+        core/hip/hip_matrix.hpp
+        core/hip/hip_error.hpp
+        core/hip/hip_memory.hpp
+        core/hip/hip_multivector.hpp
+        )
     if (WITH_MPI)
-        list(APPEND hip_core_SOURCES core/par_hip_matrix.cpp)
-        list(APPEND hip_core_HEADERS core/par_hip_matrix.hpp core/par_hip_multivector.hpp)
+        list(APPEND hip_core_SOURCES core/hip/par_hip_matrix.cpp)
+        list(APPEND hip_core_HEADERS core/hip/par_hip_matrix.hpp core/hip/par_hip_multivector.hpp)
     endif()
+    set(hip_core_HEADERS ${hip_core_HEADERS} PARENT_SCOPE)
 endif()
 
 set(core_SOURCES 
@@ -53,7 +59,6 @@ set(core_HEADERS
     core/vector.hpp
     core/matrix.hpp
     core/utilities.hpp
-    ${hip_core_HEADERS}
     ${par_core_HEADERS}
     PARENT_SCOPE
     )

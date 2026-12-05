@@ -4,7 +4,7 @@
 
 #include "hip_spmv.hpp"
 #include "hip_vector.hpp"
-#include "raptor/core/hip_error.hpp"
+#include "raptor/core/hip/hip_error.hpp"
 
 namespace raptor
 {

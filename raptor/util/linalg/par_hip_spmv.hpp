@@ -6,7 +6,7 @@
 #define RAPTOR_UTIL_PAR_HIP_SPMV_HPP
 
 #include "hip_spmv.hpp"
-#include "raptor/core/par_hip_matrix.hpp"
+#include "raptor/core/hip/par_hip_matrix.hpp"
 
 namespace raptor
 {

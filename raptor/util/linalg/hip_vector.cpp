@@ -3,7 +3,7 @@
 // Reference: Communication-Performance-Tutorial/cg-solver-example
 
 #include "hip_vector.hpp"
-#include "raptor/core/hip_error.hpp"
+#include "raptor/core/hip/hip_error.hpp"
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>

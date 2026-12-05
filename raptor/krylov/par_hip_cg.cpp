@@ -2,7 +2,7 @@
 // License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
 
 #include "par_hip_cg.hpp"
-#include "raptor/core/hip_error.hpp"
+#include "raptor/core/hip/hip_error.hpp"
 #include "raptor/core/mpi_types.hpp"
 #include "raptor/util/linalg/par_hip_spmv.hpp"
 #include "raptor/util/linalg/par_hip_vector.hpp"

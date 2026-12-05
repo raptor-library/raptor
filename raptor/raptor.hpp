@@ -18,14 +18,14 @@
 #include "core/matrix.hpp"
 #include "core/vector.hpp"
 #ifdef USING_HIP
-    #include "core/hip_matrix.hpp"
-    #include "core/hip_multivector.hpp"
+    #include "core/hip/hip_matrix.hpp"
+    #include "core/hip/hip_multivector.hpp"
     #include "util/linalg/hip_spmv.hpp"
     #include "util/linalg/hip_spmm.hpp"
     #include "util/linalg/hip_vector.hpp"
     #ifdef USING_MPI
-        #include "core/par_hip_matrix.hpp"
-        #include "core/par_hip_multivector.hpp"
+        #include "core/hip/par_hip_matrix.hpp"
+        #include "core/hip/par_hip_multivector.hpp"
         #include "util/linalg/par_hip_spmv.hpp"
         #include "util/linalg/par_hip_spmm.hpp"
         #include "util/linalg/par_hip_vector.hpp"
@@ -109,6 +109,7 @@
 #include "krylov/par_cg.hpp"
 #if defined(USING_HIP) && defined(USING_MPI)
     #include "krylov/par_hip_cg.hpp"
+    #include "krylov/par_hip_ecg.hpp"
 #endif
 #include "krylov/bicgstab.hpp"
 #include "krylov/par_bicgstab.hpp"
