@@ -20,8 +20,8 @@ else()
 endif()
 
 if (WITH_HIP AND WITH_MPI)
-    list(APPEND par_krylov_SOURCES krylov/par_hip_cg.cpp)
-    list(APPEND par_krylov_HEADERS krylov/par_hip_cg.hpp)
+    list(APPEND par_krylov_SOURCES krylov/par_hip_cg.cpp krylov/par_hip_ecg.cpp)
+    list(APPEND par_krylov_HEADERS krylov/par_hip_cg.hpp krylov/par_hip_ecg.hpp)
 endif()
  
 set(krylov_HEADERS
