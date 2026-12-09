@@ -6,6 +6,7 @@
 
 #include "hip_error.hpp"
 #include <hip/hip_runtime_api.h>
+#include <cstddef>
 #include <memory>
 
 namespace raptor
@@ -21,6 +22,14 @@ struct HipDeviceDeleter
 
 template <typename T>
 using HipDevicePtr = std::unique_ptr<T, HipDeviceDeleter>;
+
+template <typename T>
+HipDevicePtr<T> allocate_device(std::size_t count)
+{
+    T* data = nullptr;
+    if (count != 0) HIP_CHECK(hipMalloc(&data, count * sizeof(T)));
+    return HipDevicePtr<T>(data);
+}
 
 } // namespace raptor
 

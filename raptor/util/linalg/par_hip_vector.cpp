@@ -77,6 +77,8 @@ void par_hip_split(const double* r, ParHipMultiVectorView W, hipStream_t stream)
 {
     const int rows = W.local.rows;
     const int t = W.local.cols;
+    if (t > W.global_rows)
+        throw std::invalid_argument("Parallel HIP split cannot have more columns than global rows");
     if (rows == 0) return;
 
     if (t == 1)
