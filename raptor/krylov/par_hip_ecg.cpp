@@ -52,22 +52,19 @@ bool par_ECG(ParHipCSRMatrix* A, double* x, const double* b, std::vector<double>
         return false;
     }
 
-    double* residual = nullptr;
-    if (rows > 0)
-        HIP_CHECK(hipMalloc(&residual, static_cast<std::size_t>(rows) * sizeof(double)));
-    const HipDevicePtr<double> residual_buffer(residual);
+    const auto residual = allocate_device<double>(rows);
 
     const double residual_scale = b_norm == 0.0 ? 1.0 : b_norm; // fall back to abs res when ||b|| = 0
     const auto relative_residual = [&]()
     {
-        return par_hip_norm(residual, rows, blas_handle) / residual_scale;
+        return par_hip_norm(residual.get(), rows, blas_handle) / residual_scale;
     };
 
     const auto true_residual = [&]()
     {
         // guard against race for x
         if (!same_stream) HIP_CHECK(hipStreamSynchronize(blas_stream));
-        par_hip_residual(*A, x, b, residual, sparse_handle, blas_handle);
+        par_hip_residual(*A, x, b, residual.get(), sparse_handle, blas_handle);
         // guard against race for residual
         if (!same_stream) HIP_CHECK(hipStreamSynchronize(sparse_stream));
         return relative_residual();
@@ -85,32 +82,20 @@ bool par_ECG(ParHipCSRMatrix* A, double* x, const double* b, std::vector<double>
     // three-term recurrence 
     constexpr int num_blocks = 3;
     std::array<HipDevicePtr<double>, num_blocks> search, images;
-    if (rows > 0)
+    const std::size_t block_entries = static_cast<std::size_t>(rows) * width;
+    for (int i = 0; i < num_blocks; ++i)
     {
-        const std::size_t block_bytes = static_cast<std::size_t>(rows) * width * sizeof(double);
-        for (int i = 0; i < num_blocks; ++i)
-        {
-            double* search_data;
-            HIP_CHECK(hipMalloc(&search_data, block_bytes));
-            search[i].reset(search_data);
-
-            double* image_data;
-            HIP_CHECK(hipMalloc(&image_data, block_bytes));
-            images[i].reset(image_data);
-        }
+        search[i] = allocate_device<double>(block_entries);
+        images[i] = allocate_device<double>(block_entries);
     }
 
     const std::size_t gram_entries = static_cast<std::size_t>(width) * width;
     std::vector<double> host_dense(gram_entries);
-    double* dense;
-    HIP_CHECK(hipMalloc(&dense, gram_entries * sizeof(double)));
-    const HipDevicePtr<double> dense_buffer(dense);
-    rocblas_int* device_info;
-    HIP_CHECK(hipMalloc(&device_info, sizeof(*device_info)));
-    const HipDevicePtr<rocblas_int> info_buffer(device_info);
+    const auto dense = allocate_device<double>(gram_entries);
+    const auto device_info = allocate_device<rocblas_int>(1);
 
     const ParHipMultiVectorView solution({x, rows, 1}, global_rows, first_row);
-    const ParHipMultiVectorView r({residual, rows, 1}, global_rows, first_row);
+    const ParHipMultiVectorView r({residual.get(), rows, 1}, global_rows, first_row);
     const auto block = [&](double* data)
     {
         return ParHipMultiVectorView({data, rows, width}, global_rows, first_row);
@@ -122,12 +107,12 @@ bool par_ECG(ParHipCSRMatrix* A, double* x, const double* b, std::vector<double>
     {
         const auto P = block(search[current].get());
         const auto AP = block(images[current].get());
-        const HipMultiVectorView gram{dense_buffer.get(), width, width};
+        const HipMultiVectorView gram{dense.get(), width, width};
 
         if (previous_blocks == 0)
         {
             // W_k = split(r_k)
-            par_hip_split(residual, P, blas_stream);
+            par_hip_split(residual.get(), P, blas_stream);
         }
         else
         {
@@ -153,10 +138,10 @@ bool par_ECG(ParHipCSRMatrix* A, double* x, const double* b, std::vector<double>
         par_hip_mult_T(1.0, P, AP, 0.0, gram, host_dense.data(), blas_handle);
 
         // P_k = W_k R_k^{-1} and A P_k = Z_k R_k^{-1}, with R_k^T R_k = G_k
-        const int info = par_hip_a_orthonormalize(gram, P, P, AP, device_info, comm, blas_handle);
+        const int info = par_hip_a_orthonormalize(gram, P, P, AP, device_info.get(), comm, blas_handle);
         if (info == 0)
         {
-            const HipMultiVectorView alpha{dense_buffer.get(), width, 1};
+            const HipMultiVectorView alpha{dense.get(), width, 1};
             // alpha_k = P_k^T r_k
             par_hip_mult_T(1.0, P, r, 0.0, alpha, host_dense.data(), blas_handle);
             // x_{k+1} = x_k + P_k alpha_k
