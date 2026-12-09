@@ -11,6 +11,26 @@ target_link_libraries(test_spmv_random raptor ${MPI_LIBRARIES} googletest pthrea
 add_test(RandomSpMVTest ./test_spmv_random)
 
 if (WITH_MPI)
+    if (WITH_HIP)
+        add_executable(test_par_hip_split test_par_hip_split.cpp)
+        target_link_libraries(test_par_hip_split raptor ${MPI_LIBRARIES} googletest pthread)
+        add_test(NAME TestParHipSplit
+            COMMAND ${MPIRUN} -n 1 ${HOST} $<TARGET_FILE:test_par_hip_split>)
+        add_test(NAME TestParHipSplitMPI
+            COMMAND ${MPIRUN} -n ${TEST_COMM_SIZE} ${HOST} $<TARGET_FILE:test_par_hip_split>)
+
+        add_executable(test_par_hip_a_orthonormalize test_par_hip_a_orthonormalize.cpp)
+        target_link_libraries(test_par_hip_a_orthonormalize raptor ${MPI_LIBRARIES} googletest pthread)
+        add_test(NAME TestParHipAOrthonormalize
+            COMMAND ${MPIRUN} -n 1 ${HOST} $<TARGET_FILE:test_par_hip_a_orthonormalize>)
+        add_test(NAME TestParHipAOrthonormalizeMPI
+            COMMAND ${MPIRUN} -n ${TEST_COMM_SIZE} ${HOST} $<TARGET_FILE:test_par_hip_a_orthonormalize>)
+
+        set_tests_properties(TestParHipSplit TestParHipSplitMPI
+            TestParHipAOrthonormalize TestParHipAOrthonormalizeMPI
+            PROPERTIES SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]")
+    endif()
+
     add_executable(test_par_add test_par_add.cpp)
     target_link_libraries(test_par_add raptor ${MPI_LIBRARIES} googletest pthread )
     add_test(ParAddTest ${MPIRUN} -n 1 ${HOST} ./test_par_add)
