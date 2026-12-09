@@ -11,6 +11,15 @@ if (WITH_MPI)
     target_link_libraries(test_par_cg raptor ${MPI_LIBRARIES} googletest pthread)
     add_test(TestParCG ${MPIRUN} -n 1 ${HOST} ./test_par_cg)
 
+    if (WITH_HIP)
+        add_executable(test_par_hip_ecg test_par_hip_ecg.cpp)
+        target_link_libraries(test_par_hip_ecg raptor ${MPI_LIBRARIES} googletest pthread)
+        add_test(NAME TestParHipECGMPI
+            COMMAND ${MPIRUN} -n 2 ${HOST} $<TARGET_FILE:test_par_hip_ecg>)
+        set_tests_properties(TestParHipECGMPI PROPERTIES
+            PROCESSORS 2 SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]")
+    endif()
+
     if (WITH_HIP AND WITH_MFEM)
         add_executable(test_par_hip_cg test_par_hip_cg.cpp)
         target_link_libraries(test_par_hip_cg raptor ${MPI_LIBRARIES} googletest pthread)
