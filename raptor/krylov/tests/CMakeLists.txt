@@ -10,6 +10,24 @@ if (WITH_MPI)
     add_executable(test_par_cg test_par_cg.cpp)
     target_link_libraries(test_par_cg raptor ${MPI_LIBRARIES} googletest pthread)
     add_test(TestParCG ${MPIRUN} -n 1 ${HOST} ./test_par_cg)
+
+    if (WITH_HIP)
+        add_executable(test_par_hip_ecg test_par_hip_ecg.cpp)
+        target_link_libraries(test_par_hip_ecg raptor ${MPI_LIBRARIES} googletest pthread)
+        add_test(NAME TestParHipECGMPI
+            COMMAND ${MPIRUN} -n 2 ${HOST} $<TARGET_FILE:test_par_hip_ecg>)
+        set_tests_properties(TestParHipECGMPI PROPERTIES
+            PROCESSORS 2 SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]")
+    endif()
+
+    if (WITH_HIP AND WITH_MFEM)
+        add_executable(test_par_hip_cg test_par_hip_cg.cpp)
+        target_link_libraries(test_par_hip_cg raptor ${MPI_LIBRARIES} googletest pthread)
+        add_test(TestParHipCG ${MPIRUN} -n 1 ${HOST} ./test_par_hip_cg)
+        add_test(TestParHipCGMPI ${MPIRUN} -n ${TEST_COMM_SIZE} ${HOST} ./test_par_hip_cg)
+        set_tests_properties(TestParHipCG TestParHipCGMPI PROPERTIES
+            SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]")
+    endif()
         
     add_executable(test_par_bicgstab test_par_bicgstab.cpp)
     target_link_libraries(test_par_bicgstab raptor ${MPI_LIBRARIES} googletest pthread)
