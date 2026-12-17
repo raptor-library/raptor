@@ -25,10 +25,10 @@ T*/
 */
 #include <petscmat.h>
 #include <petscksp.h>
-#include "core/par_matrix.hpp"
-#include "multilevel/par_multilevel.hpp"
-#include "ruge_stuben/par_ruge_stuben_solver.hpp"
-#include "aggregation/par_smoothed_aggregation_solver.hpp"
+#include "raptor/core/par_matrix.hpp"
+#include "raptor/multilevel/par_multilevel.hpp"
+#include "raptor/ruge_stuben/par_ruge_stuben_solver.hpp"
+#include "raptor/aggregation/par_smoothed_aggregation_solver.hpp"
 
 /* Define context for user-provided preconditioner */
 typedef struct {

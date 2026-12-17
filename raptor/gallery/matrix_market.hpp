@@ -11,8 +11,8 @@
 *
 */
 
-#ifndef MM_IO_H
-#define MM_IO_H
+#ifndef RAPTOR_MATRIX_MARKET_HPP
+#define RAPTOR_MATRIX_MARKET_HPP
 
 #include "raptor/core/types.hpp"
 #include "raptor/core/matrix.hpp"
