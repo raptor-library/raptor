@@ -4,135 +4,118 @@
 
 #include "trilinos_wrapper.hpp"
 
-Epetra_Vector* epetra_convert(raptor::ParVector& x_rap,
-                       RAPtor_MPI_Comm comm_mat)
-{
-    int rank;
-    MPI_Comm_rank(comm_mat, &rank);
-    Epetra_MpiComm Comm(comm_mat);
+#include <Teuchos_DefaultMpiComm.hpp>
+#include <Teuchos_ParameterList.hpp>
+#include <MueLu_CreateTpetraPreconditioner.hpp>
 
-    Epetra_Map* Map = new Epetra_Map(x_rap.global_n, x_rap.local_n, 0, Comm);
-    Epetra_Vector* x = new Epetra_Vector(Copy, *Map, x_rap.local.values.data());
+using Teuchos::RCP;
+using Teuchos::rcp;
+using raptor::tpetra_map_t;
+
+using GO = tpetra_map_t::global_ordinal_type;
+
+static RCP<const tpetra_map_t> row_map(raptor::index_t global_n, int local_n,
+        RAPtor_MPI_Comm comm_mat)
+{
+    RCP<const Teuchos::Comm<int>> comm = rcp(new Teuchos::MpiComm<int>(comm_mat));
+    return rcp(new tpetra_map_t(global_n, local_n, 0, comm));
+}
+
+RCP<raptor::tpetra_vector_t> raptor::tpetra_convert(raptor::ParVector& x_rap,
+        RAPtor_MPI_Comm comm_mat)
+{
+    RCP<tpetra_vector_t> x = rcp(new tpetra_vector_t(
+                row_map(x_rap.global_n, x_rap.local_n, comm_mat)));
+    Teuchos::ArrayRCP<double> x_data = x->getDataNonConst();
+    for (int i = 0; i < x_rap.local_n; i++)
+    {
+        x_data[i] = x_rap.local.values[i];
+    }
     return x;
 }
 
-Epetra_CrsMatrix* epetra_convert(raptor::ParCSRMatrix* A_rap,
-                       RAPtor_MPI_Comm comm_mat)
+RCP<raptor::tpetra_crs_t> raptor::tpetra_convert(raptor::ParCSRMatrix* A_rap,
+        RAPtor_MPI_Comm comm_mat)
 {
-    int rank;
-    MPI_Comm_rank(comm_mat, &rank);
+    RCP<const tpetra_map_t> map = row_map(A_rap->global_num_rows,
+            A_rap->local_num_rows, comm_mat);
 
-    int nnz, start, end;
-
-    Epetra_MpiComm Comm(comm_mat);
-
-    // Initialize Map of Rows to Processes
-    Epetra_Map rowMap(A_rap->global_num_rows, A_rap->local_num_rows, 0, Comm);
-
-    // Calculate size of each local row
-    std::vector<int> rowSizes(A_rap->local_num_rows);
+    // Number of entries in each local row
+    std::vector<size_t> row_sizes(A_rap->local_num_rows);
     for (int i = 0; i < A_rap->local_num_rows; i++)
-        rowSizes[i] = ((A_rap->on_proc->idx1[i+1] - A_rap->on_proc->idx1[i]) 
-            + (A_rap->off_proc->idx1[i+1] - A_rap->off_proc->idx1[i]));
+    {
+        row_sizes[i] = (A_rap->on_proc->idx1[i+1] - A_rap->on_proc->idx1[i])
+            + (A_rap->off_proc->idx1[i+1] - A_rap->off_proc->idx1[i]);
+    }
+    RCP<tpetra_crs_t> A = rcp(new tpetra_crs_t(map,
+                Teuchos::ArrayView<const size_t>(row_sizes)));
 
-    // Initialize Epetra CSR Matrix
-    const bool staticProfile = true;
-    Epetra_CrsMatrix* A = new Epetra_CrsMatrix(Copy, rowMap, rowSizes.data(), staticProfile);
-
-    std::vector<int> indices;
+    // Insert each row with global column indices
+    std::vector<GO> indices;
     std::vector<double> values;
     for (int i = 0; i < A_rap->local_num_rows; i++)
     {
-        if (rowSizes[i] > indices.size())
+        indices.clear();
+        values.clear();
+        for (int j = A_rap->on_proc->idx1[i]; j < A_rap->on_proc->idx1[i+1]; j++)
         {
-            indices.resize(rowSizes[i]);
-            values.resize(rowSizes[i]);
+            indices.push_back(A_rap->on_proc_column_map[A_rap->on_proc->idx2[j]]);
+            values.push_back(A_rap->on_proc->vals[j]);
         }
-
-        // Add row indices (global) and values to arrays
-        nnz = 0;
-        start = A_rap->on_proc->idx1[i];
-        end = A_rap->on_proc->idx1[i+1];
-        for (int j = start; j < end; j++)
+        for (int j = A_rap->off_proc->idx1[i]; j < A_rap->off_proc->idx1[i+1]; j++)
         {
-            indices[nnz] = A_rap->on_proc_column_map[A_rap->on_proc->idx2[j]];
-            values[nnz++] = A_rap->on_proc->vals[j];
+            indices.push_back(A_rap->off_proc_column_map[A_rap->off_proc->idx2[j]]);
+            values.push_back(A_rap->off_proc->vals[j]);
         }
-        start = A_rap->off_proc->idx1[i];
-        end = A_rap->off_proc->idx1[i+1];
-        for (int j = start; j < end; j++)
-        {
-            indices[nnz] = A_rap->off_proc_column_map[A_rap->off_proc->idx2[j]];
-            values[nnz++] = A_rap->off_proc->vals[j];
-        }
-       
-        // Fill CSR Matrix with Values
-        A->InsertGlobalValues(A_rap->local_row_map[i], nnz, values.data(), indices.data());
-    }   
-
-    A->FillComplete();
+        A->insertGlobalValues(A_rap->local_row_map[i],
+                Teuchos::ArrayView<const GO>(indices),
+                Teuchos::ArrayView<const double>(values));
+    }
+    A->fillComplete();
     return A;
 }
 
-AztecOO* create_ml_hierarchy(Epetra_CrsMatrix* Ae, Epetra_Vector* xe, Epetra_Vector* be, int dim, int* incoords)
+RCP<raptor::muelu_operator_t> raptor::create_muelu_hierarchy(
+        const RCP<tpetra_crs_t>& A, tpetra_vector_t& x,
+        const tpetra_vector_t& b, int dim, const double* coords,
+        int num_iter, double tol)
 {
-    int rank;
-    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
-
-    int num_iter = 100;
-    double tol = 1e-07;
-
-    RCP<Epetra_CrsMatrix> A = rcp(new Epetra_CrsMatrix(*Ae));
-    RCP<Epetra_Vector> B = rcp(new Epetra_Vector(*be));
-    RCP<Epetra_Vector> X = rcp(new Epetra_Vector(*xe));
-    X->PutScalar(0.0);
-
-    RCP<Epetra_MultiVector> xcoords = Teuchos::null;
-    if (incoords)
+    Teuchos::ParameterList params;
+    params.set("verbosity", "none");
+    params.set("multigrid algorithm", "sa");
+    params.set("aggregation: type", "uncoupled");
+    params.set("coarse: max size", 50);
+    if (coords)
     {
-        Epetra_Map Map = A->RowMap();
-        Epetra_MultiVector* coords = new Epetra_MultiVector(Map, dim);
-        int MyLength = coords->MyLength();
-        int NumVectors = coords->NumVectors();
-        int idx = 0;
-        for (int i = 0; i < MyLength; i++)
+        using coord_t = Tpetra::MultiVector<double>;
+        RCP<coord_t> xcoords = rcp(new coord_t(A->getRowMap(), dim));
+        for (int j = 0; j < dim; j++)
         {
-            for (int j = 0; j < NumVectors; j++)
+            Teuchos::ArrayRCP<double> c = xcoords->getDataNonConst(j);
+            for (size_t i = 0; i < xcoords->getLocalLength(); i++)
             {
-                (*coords)[j][i] = incoords[idx++];
+                c[i] = coords[dim*i + j];
             }
         }
-        xcoords = rcp(coords);
+        params.sublist("user data").set("Coordinates", xcoords);
+    }
+    RCP<Tpetra::Operator<double>> A_op = A;
+    RCP<muelu_operator_t> M = MueLu::CreateTpetraPreconditioner(A_op, params);
+
+    // Fixed point iteration: x += M (b - A x)
+    tpetra_vector_t r(A->getRowMap());
+    tpetra_vector_t e(A->getRowMap());
+    x.putScalar(0.0);
+    double b_norm = b.norm2();
+    if (b_norm == 0.0) b_norm = 1.0;
+    for (int iter = 0; iter < num_iter; iter++)
+    {
+        A->apply(x, r);
+        r.update(1.0, b, -1.0);
+        if (r.norm2() / b_norm < tol) break;
+        M->apply(r, e);
+        x.update(1.0, e, 1.0);
     }
 
-    RCP<MueLu::EpetraOperator> mueLuPreconditioner;
-    Teuchos::ParameterList paramList;
-    paramList.set("verbosity", "none");
-    paramList.set("multigrid algorithm", "sa");
-    paramList.set("aggregation: type", "uncoupled");
-    paramList.set("coarse: max size", 50);
-    paramList.set("repartition: enable", true);
-    mueLuPreconditioner = MueLu::CreateEpetraPreconditioner(A, paramList, xcoords);
-
-    Epetra_LinearProblem Problem(A.get(), X.get(), B.get());
-    AztecOO* solver = new AztecOO(Problem);
-    solver->SetPrecOperator(mueLuPreconditioner.get());
-    solver->SetAztecOption(AZ_solver, AZ_fixed_pt);
-    solver->SetAztecOption(AZ_output, 0);
-
-    solver->Iterate(num_iter, tol);
-
-    // Print relative residual norm
-    Epetra_Vector* ex = X.get();
-    Epetra_Vector* eb = B.get();
-    Epetra_Vector er(A->RowMap());
-    Epetra_CrsMatrix* eA = A.get();
-    eA->Multiply(false, *ex, er);
-    er.Update(-1, *eb, 1);
-    double rnorm = 0.0;
-    er.Norm2(&rnorm);
-    if (rank == 0) printf("Residual Norm: %e\n", rnorm);
-
-    return solver;
+    return M;
 }
-
