@@ -1,3 +1,5 @@
+include(GNUInstallDirs)
+
 add_subdirectory(core)
 add_subdirectory(gallery)
 add_subdirectory(util)
@@ -25,39 +27,8 @@ add_library(raptor ${core_SOURCES} ${core_HEADERS}
         ${aggregation_SOURCES} ${aggregation_HEADERS}
         ${multilevel_SOURCES} ${multilevel_HEADERS}
         ${krylov_SOURCES} ${krylov_HEADERS}
-        ${profile_SOURCES} ${profile_HEADERS}
-        ${external_SOURCES} ${external_HEADERS})
+        ${profile_SOURCES} ${profile_HEADERS})
 add_library(raptor::raptor ALIAS raptor)
-
-if (WITH_MFEM)
-    target_compile_definitions(raptor PUBLIC USING_MFEM)
-    target_link_libraries(raptor PUBLIC mfem)
-endif()
-
-if (WITH_HYPRE)
-    target_compile_definitions(raptor PUBLIC USING_HYPRE)
-    target_link_libraries(raptor PUBLIC raptor::hypre)
-endif()
-
-if (WITH_PETSC)
-    target_compile_definitions(raptor PUBLIC USING_PETSC)
-    target_link_libraries(raptor PUBLIC raptor::petsc)
-endif()
-
-if (WITH_PTSCOTCH)
-    target_compile_definitions(raptor PUBLIC USING_PTSCOTCH)
-    target_link_libraries(raptor PUBLIC raptor::ptscotch)
-endif()
-
-if (WITH_PARMETIS)
-    target_compile_definitions(raptor PUBLIC USING_PARMETIS)
-    target_link_libraries(raptor PUBLIC raptor::parmetis)
-endif()
-
-if (WITH_MUELU)
-    target_compile_definitions(raptor PUBLIC USING_MUELU)
-    target_link_libraries(raptor PUBLIC MueLu::all_libs)
-endif()
 
 if (WITH_AMPI)
     target_compile_definitions(raptor PUBLIC USE_AMPI)
@@ -83,7 +54,6 @@ target_include_directories(raptor
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
 )
 
-include(GNUInstallDirs)
 install(TARGETS raptor
   EXPORT raptorTargets
   DESTINATION ${CMAKE_INSTALL_LIBDIR})
@@ -93,13 +63,11 @@ install(FILES ${gallery_HEADERS}  DESTINATION "include/raptor/gallery")
 install(FILES ${ext_gallery_HEADERS} DESTINATION "include/raptor/gallery/external")
 install(FILES ${util_HEADERS} DESTINATION "include/raptor/util/linalg")
 install(FILES ${root_util_HEADERS} DESTINATION "include/raptor/util")
-install(FILES ${ext_util_HEADERS} DESTINATION "include/raptor/util/linalg/external")
 install(FILES ${ruge_stuben_HEADERS} DESTINATION "include/raptor/ruge_stuben")
 install(FILES ${aggregation_HEADERS} DESTINATION "include/raptor/aggregation")
 install(FILES ${multilevel_HEADERS} DESTINATION "include/raptor/multilevel")
 install(FILES ${krylov_HEADERS} DESTINATION "include/raptor/krylov")
 install(FILES ${profile_HEADERS} DESTINATION "include/raptor/profiling")
-install(FILES ${external_HEADERS} DESTINATION "include/raptor/external")
 install(EXPORT raptorTargets
   FILE raptorTargets.cmake
   NAMESPACE "raptor::"
