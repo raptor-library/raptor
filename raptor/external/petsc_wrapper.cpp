@@ -3,12 +3,13 @@
 // See LICENSE.txt in the top-level directory for the full license.
 #include "petsc_wrapper.hpp"
 
+namespace raptor {
+
 // Convert double* from PETSc to ParVector* in RAPtor
 PetscErrorCode RAPtorConvert(const double* x_ptr, ParVector* x_vec)
 {
     int n = x_vec->local_n;
-    std::vector<double>& x = x_vec->local.values;
-    x.assign(x_ptr, x_ptr + n);
+    std::copy(x_ptr, x_ptr + n, x_vec->local.values.begin());
 
     return 0;
 }
@@ -17,8 +18,8 @@ PetscErrorCode RAPtorConvert(const double* x_ptr, ParVector* x_vec)
 PetscErrorCode RAPtorConvert(const ParVector* x_vec, double* x_ptr)
 {
     int n = x_vec->local_n;
-    const std::vector<double>& x = x_vec->local.values;
-    std::copy(x.begin(), x.end(), x_ptr);
+    std::copy(x_vec->local.values.begin(),
+            x_vec->local.values.begin() + n, x_ptr);
 
     return 0;
 }
@@ -228,3 +229,5 @@ PetscErrorCode petsc_create_preconditioner(ParCSRMatrix* A, KSP* ksp_ptr, Mat* m
       timeoutfactor: 4
 
 TEST*/
+
+} // namespace raptor

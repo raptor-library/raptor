@@ -30,6 +30,8 @@ T*/
 #include "raptor/ruge_stuben/par_ruge_stuben_solver.hpp"
 #include "raptor/aggregation/par_smoothed_aggregation_solver.hpp"
 
+namespace raptor {
+
 /* Define context for user-provided preconditioner */
 typedef struct {
   ParCSRMatrix* A;
@@ -52,6 +54,8 @@ extern PetscErrorCode RAPtorMult(Mat A, Vec x, Vec y);
 
 PetscErrorCode petsc_create_preconditioner(ParCSRMatrix* A, KSP* ksp_ptr, Mat* mat_ptr,
         Vec* rhs_ptr, Vec* sol_ptr);
+
+} // namespace raptor
 
 
 
