@@ -6,11 +6,11 @@
 #define RAPTOR_GALLERY_PTSCOTCH_HPP
 
 #include <mpi.h>
-#include "core/types.hpp"
+#include "raptor/core/types.hpp"
 #include "ptscotch.h"
 #include <unistd.h>
 #include <set>
-#include "core/par_matrix.hpp"
+#include "raptor/core/par_matrix.hpp"
 #include <stdio.h>
 
 using namespace raptor;

@@ -13,11 +13,14 @@ void sol_func(const mfem::Vector& p, mfem::Vector& sol);
 double freq, kappa;
 
 // Create an MFEM Grad Div system and convert to Raptor format
-raptor::ParCSRMatrix* raptor::mfem_grad_div(raptor::ParVector& x_raptor, 
+raptor::ParCSRMatrix* raptor::mfem_grad_div(raptor::ParVector& x_raptor,
         raptor::ParVector& b_raptor,
-        const char* mesh_file, int order, int seq_n_refines, 
+        const char* mesh_file, int order, int seq_n_refines,
         int par_n_refines, RAPtor_MPI_Comm comm)
 {
+    // initialize hypre first
+    mfem::Hypre::Init();
+
     int rank, num_procs;
     RAPtor_MPI_Comm_rank(comm, &rank);
     RAPtor_MPI_Comm_size(comm, &num_procs);
@@ -104,7 +107,7 @@ raptor::ParCSRMatrix* raptor::mfem_grad_div(raptor::ParVector& x_raptor,
         x_raptor[i] = x_data[i];
         b_raptor[i] = b_data[i];
     }
-    
+
     delete hfes;
     delete hfec;
     delete a;
@@ -128,7 +131,7 @@ void sol_func(const mfem::Vector &p, mfem::Vector& sol)
     sol(1) = cos(kappa*b)*sin(kappa*a);
     if (mesh_dim == 3)
     {
-        sol(3) = 0.0;
+        sol(2) = 0.0;
     }
 }
 
@@ -138,7 +141,7 @@ void rhs_func(const mfem::Vector& p, mfem::Vector& rhs)
     double a = p(0);
     double b = p(1);
     double temp = 1 + 2*kappa*kappa;
-    
+
     rhs(0) = temp*cos(kappa*a)*sin(kappa*b);
     rhs(1) = temp*cos(kappa*b)*sin(kappa*a);
     if (mesh_dim == 3)
@@ -146,4 +149,3 @@ void rhs_func(const mfem::Vector& p, mfem::Vector& rhs)
         rhs(2) = 0.0;
     }
 }
-
