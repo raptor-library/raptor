@@ -42,6 +42,7 @@ ParCSRMatrix* read_par_mm(const char *fname)
     {
         printf("mm_read_unsymetric: Could not process Matrix Market banner ");
         printf(" in file [%s]\n", fname);
+        fclose(f);
         return NULL;
     }
 
@@ -52,6 +53,7 @@ ParCSRMatrix* read_par_mm(const char *fname)
         fprintf(stderr, "Sorry, this application does not support ");
         fprintf(stderr, "Market Market type: [%s]\n",
                 mm_typecode_to_str(matcode));
+        fclose(f);
         return NULL;
     }
 
@@ -60,6 +62,7 @@ ParCSRMatrix* read_par_mm(const char *fname)
     if (mm_read_mtx_crd_size(f, &M, &N, &nz) !=0)
     {
         fprintf(stderr, "read_unsymmetric_sparse(): could not parse matrix size.\n");
+        fclose(f);
         return NULL;
     }
 
