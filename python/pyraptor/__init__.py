@@ -6,10 +6,13 @@ from ._raptor import (
     # vectors and matrices
     ParVector, ParCSRMatrix, laplacian_2d,
     # solvers
-    ParMultilevel, ParRugeStubenSolver,
+    ParMultilevel, ParRugeStubenSolver, ParSmoothedAggregationSolver,
     # options
     strength_t, Classical, Symmetric,
     coarsen_t, RS, CLJP, Falgout, PMIS, HMIS,
     interp_t, Direct, ModClassical, Extended, OnePoint,
     relax_t, Jacobi, SOR, SSOR, FCJacobi, BlockJacobi,
+    agg_t, MIS,
+    prolong_t, JacobiProlongation, BlockJacobiProlongation,
+    BlockJacobiSpectralProlongation,
 )

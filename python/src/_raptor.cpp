@@ -201,6 +201,16 @@ NB_MODULE(_raptor, m)
         .value("BlockJacobi", BlockJacobi)
         .export_values();
 
+    nb::enum_<agg_t>(m, "agg_t")
+        .value("MIS", MIS)
+        .export_values();
+
+    nb::enum_<prolong_t>(m, "prolong_t")
+        .value("JacobiProlongation", JacobiProlongation)
+        .value("BlockJacobiProlongation", BlockJacobiProlongation)
+        .value("BlockJacobiSpectralProlongation", BlockJacobiSpectralProlongation)
+        .export_values();
+
     nb::class_<ParRugeStubenSolver, ParMultilevel>(m, "ParRugeStubenSolver")
         .def(nb::init<double, coarsen_t, interp_t, strength_t, relax_t>(),
                 nb::arg("strong_threshold") = 0.0,
@@ -208,4 +218,14 @@ NB_MODULE(_raptor, m)
                 nb::arg("interp_type") = Direct,
                 nb::arg("strength_type") = Classical,
                 nb::arg("relax_type") = SOR);
+
+    nb::class_<ParSmoothedAggregationSolver, ParMultilevel>(m, "ParSmoothedAggregationSolver")
+        .def(nb::init<double, agg_t, prolong_t, strength_t, relax_t, int, double>(),
+                nb::arg("strong_threshold") = 0.0,
+                nb::arg("agg_type") = MIS,
+                nb::arg("prolong_type") = JacobiProlongation,
+                nb::arg("strength_type") = Classical,
+                nb::arg("relax_type") = SOR,
+                nb::arg("prolong_smooth_steps") = 1,
+                nb::arg("prolong_weight") = 4.0 / 3);
 }
