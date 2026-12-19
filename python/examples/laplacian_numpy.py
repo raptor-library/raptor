@@ -3,7 +3,7 @@
 mpiexec -n 4 python laplacian_numpy.py
 """
 import numpy as np
-import _raptor as raptor
+import pyraptor as raptor
 
 A = raptor.laplacian_2d(100)
 
@@ -16,7 +16,7 @@ xv[:] = 1.0
 A.mult(x, b)
 xv[:] = 0.0
 
-ml = raptor.RugeStubenSolver(strong_threshold=0.25)
+ml = raptor.ParRugeStubenSolver(strong_threshold=0.25)
 ml.setup(A)
 iterations = ml.solve(x, b)
 

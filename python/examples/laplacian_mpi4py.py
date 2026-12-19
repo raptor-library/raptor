@@ -3,7 +3,7 @@
 mpiexec -n 4 python laplacian_mpi4py.py
 """
 from mpi4py import MPI
-import _raptor as raptor
+import pyraptor as raptor
 
 comm = MPI.COMM_WORLD
 
@@ -15,7 +15,7 @@ x.set_const_value(1.0)
 A.mult(x, b)
 x.set_const_value(0.0)
 
-ml = raptor.RugeStubenSolver(strong_threshold=0.25)
+ml = raptor.ParRugeStubenSolver(strong_threshold=0.25)
 ml.setup(A)
 iterations = ml.solve(x, b)
 

@@ -4,7 +4,7 @@ mpiexec -n 4 python laplacian_scipy.py
 """
 import numpy as np
 import scipy.sparse as sp
-import _raptor as raptor
+import pyraptor as raptor
 
 # 2D Laplacian (5-point) on an n x n grid (every rank builds the full matrix and keeps the local part)
 n = 100
@@ -32,7 +32,7 @@ x.array[:] = 0.0
 # check A @ 1
 check = np.allclose(b.array, A_local @ np.ones(N))
 
-ml = raptor.RugeStubenSolver(strong_threshold=0.25)
+ml = raptor.ParRugeStubenSolver(strong_threshold=0.25)
 ml.setup(A)
 iterations = ml.solve(x, b)
 res = ml.get_residuals()
