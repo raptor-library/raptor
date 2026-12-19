@@ -45,6 +45,11 @@ ParCSRMatrix* readParMatrix(const char* filename,
     int sizeof_int32 = sizeof(code);
 
     FILE* ifile = fopen(filename, "rb");
+    if (ifile == NULL)
+    {
+        fprintf(stderr, "Error opening file %s\n", filename);
+        return NULL;
+    }
     if (fseek(ifile, 0, SEEK_SET)) printf("Error seeking beginning of file\n"); 
     
     // Read code, and determine if little endian, or if long int

@@ -176,7 +176,7 @@ int main(int argc, char *argv[])
     std::vector<double> weights(A->local_num_rows);
     srand(time(NULL) + rank);
     for (int r = 0; r < A->local_num_rows; r++)
-        weights[r] = rand() / RAND_MAX;
+        weights[r] = (double)rand() / RAND_MAX;
 
 
     // PROFILES SETUP AND SOLVE TIMES

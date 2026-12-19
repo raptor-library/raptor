@@ -35,6 +35,11 @@ CSRMatrix* readMatrix(const char* filename)
     bool is_little_endian = false;
 
     std::ifstream ifs (filename, std::ifstream::binary);
+    if (!ifs)
+    {
+        fprintf(stderr, "Error opening file %s\n", filename);
+        return NULL;
+    }
     ifs.read(reinterpret_cast<char *>(&code), sizeof_int32);
     ifs.read(reinterpret_cast<char *>(&n_rows), sizeof_int32);
     ifs.read(reinterpret_cast<char *>(&n_cols), sizeof_int32);

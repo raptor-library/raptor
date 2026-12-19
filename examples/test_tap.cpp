@@ -51,12 +51,12 @@ int main(int argc, char *argv[])
     std::vector<int> comm_T_ints(A->off_proc_num_cols);
     for (int i = 0; i < A->on_proc_num_cols; i++)
     {
-        comm_doubles[i] = A->on_proc_column_map[i] + (rand() / RAND_MAX);
+        comm_doubles[i] = A->on_proc_column_map[i] + ((double)rand() / RAND_MAX);
         comm_ints[i] = A->on_proc_column_map[i];
     }
     for (int i = 0; i < A->off_proc_num_cols; i++)
     {
-        comm_T_doubles[i] = A->off_proc_column_map[i] + (rand() / RAND_MAX);
+        comm_T_doubles[i] = A->off_proc_column_map[i] + ((double)rand() / RAND_MAX);
         comm_T_ints[i] = A->off_proc_column_map[i];
     }
 
@@ -69,7 +69,7 @@ int main(int argc, char *argv[])
     tap_recv_buf = A->tap_comm->communicate(comm_doubles);
     for (int i = 0; i < A->off_proc_num_cols; i++)
     {
-        if (fabs(recv_buf[i] - tap_recv_buf[i]) > zero_tol)
+        if (fabs(recv_buf[i] - tap_recv_buf[i]) > 1e-12 * fabs(recv_buf[i]))
         {
             printf("%e, %e\n", recv_buf[i], tap_recv_buf[i]);
         }
@@ -93,7 +93,7 @@ int main(int argc, char *argv[])
     A->tap_comm->communicate_T(comm_T_doubles, tap_recv_buf);
     for (int i = 0; i < A->on_proc_num_cols; i++)
     {
-        if (fabs(recv_buf[i] - tap_recv_buf[i]) > zero_tol)
+        if (fabs(recv_buf[i] - tap_recv_buf[i]) > 1e-12 * fabs(recv_buf[i]))
         {
             printf("%e, %e\n", recv_buf[i], tap_recv_buf[i]);
         }
