@@ -122,6 +122,13 @@ int main(int argc, char *argv[])
         A = readParMatrix(file);
     }
 
+    if (A == nullptr)
+    {
+        if (rank == 0) fprintf(stderr, "Could not create a matrix for system %d\n", system);
+        MPI_Finalize();
+        return 1;
+    }
+
     for (int i = 0; i < num_tests; i++)
     {
         clear_cache(cache_array);

@@ -127,7 +127,7 @@ int main(int argc, char *argv[])
     raptor_solve = MPI_Wtime() - t0;
     clear_cache(cache_array);
 
-    int model;
+    double model;
     double comm_time;
     long lcl_nnz;
     long nnz;

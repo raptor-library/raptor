@@ -42,25 +42,28 @@ CSRMatrix* read_mm(const char *fname)
     {
         printf("mm_read_unsymetric: Could not process Matrix Market banner ");
         printf(" in file [%s]\n", fname);
+        fclose(f);
         return NULL;
     }
- 
- 
- 
+
+
+
     if ( !(mm_is_real(matcode) && mm_is_matrix(matcode) &&
             mm_is_sparse(matcode)))
     {
         fprintf(stderr, "Sorry, this application does not support ");
         fprintf(stderr, "Market Market type: [%s]\n",
                 mm_typecode_to_str(matcode));
+        fclose(f);
         return NULL;
     }
- 
+
     /* find out size of sparse matrix: M, N, nz .... */
- 
+
     if (mm_read_mtx_crd_size(f, &M, &N, &nz) !=0)
     {
         fprintf(stderr, "read_unsymmetric_sparse(): could not parse matrix size.\n");
+        fclose(f);
         return NULL;
     }
  
@@ -74,7 +77,11 @@ CSRMatrix* read_mm(const char *fname)
     for (i=0; i<nz; i++)
     {
         if (fscanf(f, "%d %d %lg\n", &row, &col, &val) != 3)
+        {
+            delete A;
+            fclose(f);
             return NULL;
+        }
         A->add_value(row - 1, col - 1, val);
     }
     fclose(f);

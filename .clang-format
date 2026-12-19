@@ -1,0 +1,49 @@
+Language: Cpp
+BasedOnStyle: Google
+
+# Braces on their own line, except for namespaces
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterControlStatement: Always
+  AfterEnum: true
+  AfterFunction: true
+  AfterNamespace: false
+  AfterStruct: true
+  AfterUnion: true
+  AfterExternBlock: false
+  BeforeCatch: true
+  BeforeElse: true
+  BeforeLambdaBody: false
+  BeforeWhile: false
+  IndentBraces: false
+  SplitEmptyFunction: true
+  SplitEmptyRecord: true
+  SplitEmptyNamespace: true
+
+# Indentation
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+AccessModifierOffset: -2
+ContinuationIndentWidth: 8
+NamespaceIndentation: None
+
+# Keep existing line breaks and short one-line statements
+ColumnLimit: 0
+AlignAfterOpenBracket: DontAlign
+AllowShortBlocksOnASingleLine: Always
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+MaxEmptyLinesToKeep: 2
+
+# Spacing and comments
+DerivePointerAlignment: false
+PointerAlignment: Left
+SpaceBeforeParens: ControlStatements
+AlignTrailingComments: false
+SpacesBeforeTrailingComments: 1
+ReflowComments: false
+SortIncludes: false
