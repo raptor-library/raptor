@@ -6,6 +6,7 @@
 
 #include <nanobind/nanobind.h>
 #include <nanobind/ndarray.h>
+#include <nanobind/stl/optional.h>
 #include <nanobind/stl/vector.h>
 
 #include "raptor/raptor.hpp"
@@ -42,6 +43,71 @@ static ParCSRMatrix* laplacian_2d(int n)
     std::vector<int> grid(2, n);
     ParCSRMatrix* A = par_stencil_grid(stencil, grid.data(), 2);
     delete[] stencil;
+    return A;
+}
+
+using int_array = nb::ndarray<const int, nb::ndim<1>, nb::c_contig, nb::device::cpu>;
+using double_array = nb::ndarray<const double, nb::ndim<1>, nb::c_contig, nb::device::cpu>;
+
+// Local matrix from the rows of this rank
+// CSR format (global column indices)
+//
+// For square matrices:
+//      the column partition (first_local_col, local_num_cols) defaults to the
+//      row partition
+//
+// For rectangular matrices:
+//      need to provide this
+static ParCSRMatrix* par_csr_from_local(int_array indptr, int_array indices,
+        double_array data, index_t global_num_rows, index_t first_local_row,
+        std::optional<index_t> global_num_cols, std::optional<index_t> first_local_col,
+        std::optional<int> local_num_cols)
+{
+    int local_num_rows = (int) indptr.shape(0) - 1;
+    if (local_num_rows < 0)
+        throw std::invalid_argument("indptr must have at least one entry");
+    if (indices.shape(0) != data.shape(0))
+        throw std::invalid_argument("indices and data must have the same length");
+
+    index_t n_cols = global_num_cols.value_or(global_num_rows);
+    if (n_cols != global_num_rows && !(first_local_col && local_num_cols))
+        throw std::invalid_argument(
+                "rectangular matrices need first_local_col and local_num_cols");
+
+    ParCSRMatrix* A = new ParCSRMatrix(global_num_rows, n_cols,
+            local_num_rows, local_num_cols.value_or(local_num_rows),
+            first_local_row, first_local_col.value_or(first_local_row));
+
+    const int* ptr = indptr.data();
+    const int* idx = indices.data();
+    const double* val = data.data();
+    index_t first_col = A->partition->first_local_col;
+    index_t last_col = A->partition->last_local_col;
+
+    A->on_proc->idx1[0] = 0;
+    A->off_proc->idx1[0] = 0;
+    for (int i = 0; i < local_num_rows; i++)
+    {
+        for (int j = ptr[i]; j < ptr[i + 1]; j++)
+        {
+            if (idx[j] >= first_col && idx[j] <= last_col)
+            {
+                A->on_proc->idx2.emplace_back(idx[j] - first_col);
+                A->on_proc->vals.emplace_back(val[j]);
+            }
+            else
+            {
+                A->off_proc->idx2.emplace_back(idx[j]);
+                A->off_proc->vals.emplace_back(val[j]);
+            }
+        }
+        A->on_proc->idx1[i + 1] = A->on_proc->idx2.size();
+        A->off_proc->idx1[i + 1] = A->off_proc->idx2.size();
+    }
+    A->on_proc->nnz = A->on_proc->idx2.size();
+    A->off_proc->nnz = A->off_proc->idx2.size();
+
+    A->finalize();
     return A;
 }
 
@@ -87,7 +153,15 @@ NB_MODULE(_raptor, m)
         .def_ro("global_num_cols", &ParCSRMatrix::global_num_cols)
         .def_ro("local_num_rows", &ParCSRMatrix::local_num_rows)
         .def_ro("on_proc_num_cols", &ParCSRMatrix::on_proc_num_cols)
-        .def("mult", [](ParCSRMatrix& A, ParVector& x, ParVector& b) { A.mult(x, b); });
+        .def_prop_ro("first_local_row", [](ParCSRMatrix& A) { return A.partition->first_local_row; })
+        .def("mult", [](ParCSRMatrix& A, ParVector& x, ParVector& b) { A.mult(x, b); })
+        .def_static("from_local_csr", &par_csr_from_local,
+                nb::arg("indptr"), nb::arg("indices"), nb::arg("data"),
+                nb::arg("global_num_rows"), nb::arg("first_local_row"),
+                nb::arg("global_num_cols") = nb::none(),
+                nb::arg("first_local_col") = nb::none(),
+                nb::arg("local_num_cols") = nb::none(),
+                nb::rv_policy::take_ownership);
 
     m.def("laplacian_2d", &laplacian_2d, nb::arg("n"), nb::rv_policy::take_ownership);
 
