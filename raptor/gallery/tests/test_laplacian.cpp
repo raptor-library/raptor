@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
@@ -20,7 +21,7 @@ TEST(LaplacianTest, TestsInGallery)
     double* stencil = laplace_stencil_27pt();
     CSRMatrix* A_sten = stencil_grid(stencil, grid, 3);
 
-    const char* mat_fn = "../../../../test_data/laplacian.pm";
+    const char* mat_fn = RAPTOR_TEST_DATA_DIR "laplacian.pm";
     CSRMatrix* A_io = readMatrix(mat_fn);
 
     // Compare shapes

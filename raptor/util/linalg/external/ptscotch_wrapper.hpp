@@ -1,20 +1,21 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #ifndef RAPTOR_GALLERY_PTSCOTCH_HPP
 #define RAPTOR_GALLERY_PTSCOTCH_HPP
 
 #include <mpi.h>
-#include "core/types.hpp"
+#include "raptor/core/types.hpp"
 #include "ptscotch.h"
 #include <unistd.h>
 #include <set>
-#include "core/par_matrix.hpp"
+#include "raptor/core/par_matrix.hpp"
 #include <stdio.h>
 
 using namespace raptor;
 
-int* ptscotch_partition(ParCSRMatrix* A)
+inline int* ptscotch_partition(ParCSRMatrix* A)
 {
     int rank, num_procs;
     RAPtor_MPI_Comm_rank(RAPtor_MPI_COMM_WORLD, &rank);

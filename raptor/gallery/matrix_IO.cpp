@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "matrix_IO.hpp"
 #include <assert.h>
@@ -9,12 +10,6 @@
 #include <fstream>      // std::ifstream
 
 namespace {
-bool little_endian()
-{
-    int num = 1;
-    return (*(char *)&num == 1);
-}
-
 template <class T>
 void endian_swap(T *objp)
 {
@@ -40,6 +35,11 @@ CSRMatrix* readMatrix(const char* filename)
     bool is_little_endian = false;
 
     std::ifstream ifs (filename, std::ifstream::binary);
+    if (!ifs)
+    {
+        fprintf(stderr, "Error opening file %s\n", filename);
+        return NULL;
+    }
     ifs.read(reinterpret_cast<char *>(&code), sizeof_int32);
     ifs.read(reinterpret_cast<char *>(&n_rows), sizeof_int32);
     ifs.read(reinterpret_cast<char *>(&n_cols), sizeof_int32);

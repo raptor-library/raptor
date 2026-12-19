@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
 #include "raptor/tests/par_compare.hpp"
@@ -26,10 +27,10 @@ TEST(ParMatrixAddTest, TestsInUtil)
     ParCSRMatrix* AS;
     ParCSRMatrix* AS_rap;
 
-    const char* A0_fn = "../../../../test_data/rss_A0.pm";
-    const char* S0_fn = "../../../../test_data/rss_S0.pm";
-    const char* AS0_fn = "../../../../test_data/rss_AS.pm";
-    const char* AmS0_fn = "../../../../test_data/rss_AmS.pm";
+    const char* A0_fn = RAPTOR_TEST_DATA_DIR "rss_A0.pm";
+    const char* S0_fn = RAPTOR_TEST_DATA_DIR "rss_S0.pm";
+    const char* AS0_fn = RAPTOR_TEST_DATA_DIR "rss_AS.pm";
+    const char* AmS0_fn = RAPTOR_TEST_DATA_DIR "rss_AmS.pm";
 
     // TEST LEVEL 0
     A = readParMatrix(A0_fn);

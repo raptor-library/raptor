@@ -1,5 +1,6 @@
-// Copyright (c) 2015, Raptor Developer Team, University of Illinois at Urbana-Champaign
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "par_prolongation.hpp"
 #include "raptor/util/linalg/lapack_wrapper.hpp"
@@ -127,7 +128,6 @@ static ParBSRMatrix* jacobi_prolongation_bsr_local(ParBSRMatrix* A, ParBSRMatrix
 
     // Get absolute row sum for each row
     int row_start_on, row_end_on;
-    int row_start_off, row_end_off;
     std::vector<double> inv_sums(A->local_num_rows * A_on->b_rows, 0.0);
 
     for (int row = 0; row < A->local_num_rows; row++)

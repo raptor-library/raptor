@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #include "assert.h"
 #include "raptor/core/types.hpp"
 #include "raptor/core/matrix_traits.hpp"
@@ -2407,7 +2408,7 @@ void fill_data<ParBSRMatrix>(std::size_t row, int cpoint, int ind, int ind_off,
 				for (int block_row = 0; block_row < blocksize; ++block_row) {
 					auto row_maj_ind = (this_row + block_row) * num_dofs + this_col;
 					for(int block_col = 0; block_col < blocksize; ++block_col) {
-						if (static_cast<std::size_t>(row_maj_ind + block_col) > A0.size()) {
+						if (static_cast<std::size_t>(row_maj_ind + block_col) >= A0.size()) {
 							std::cerr << "Warning block local_air fill_data: Accessing out of bounds index building A0.\n";
 						}
 						A0[row_maj_ind + block_col] = vals[block_row * blocksize + block_col];

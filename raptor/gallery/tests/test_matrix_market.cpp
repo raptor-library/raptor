@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
@@ -15,8 +16,8 @@ int main(int argc, char** argv)
 
 TEST(AnisoTest, TestsInGallery)
 {
-    const char* f_in = "../../../../test_data/sas_P0.mtx";
-    const char* f_out = "../../../../test_data/sas_P0_out.mtx";
+    const char* f_in = RAPTOR_TEST_DATA_DIR "sas_P0.mtx";
+    const char* f_out = "matrix_market_out.mtx";
     CSRMatrix* Amm = read_mm(f_in);
     write_mm(Amm, f_out);
     CSRMatrix* Amm_out = read_mm(f_out);

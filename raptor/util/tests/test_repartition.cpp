@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
@@ -26,7 +27,7 @@ TEST(Repartition, TestsInUtil)
     int* proc_part;
     std::vector<int> new_local_rows;
 
-    const char* filename = "../../../../test_data/random.pm";
+    const char* filename = RAPTOR_TEST_DATA_DIR "random.pm";
     ParCSRMatrix* A_orig = readParMatrix(filename);
     ParVector x_orig(A_orig->global_num_rows, A_orig->local_num_rows);
     ParVector b_orig(A_orig->global_num_rows, A_orig->local_num_rows);

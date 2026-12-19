@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
+// Adapted from the MFEM examples (https://mfem.org), Copyright (c) Lawrence
+// Livermore National Security, LLC; MFEM is distributed under BSD-3-Clause.
 #include "external/mfem_wrapper.hpp"
 
 using namespace mfem;
@@ -5,11 +10,14 @@ using namespace mfem;
 void displ_func(const mfem::Vector& x, mfem::Vector& u);
 
 // Create an MFEM Linear Elasticity Matrix and convert to Raptor format
-raptor::ParCSRMatrix* mfem_dg_elasticity(raptor::ParVector& x_raptor, 
+raptor::ParCSRMatrix* raptor::mfem_dg_elasticity(raptor::ParVector& x_raptor,
         raptor::ParVector& b_raptor, int* num_variables,
-        const char* mesh_file, int order, int seq_n_refines, 
+        const char* mesh_file, int order, int seq_n_refines,
         int par_n_refines, RAPtor_MPI_Comm comm)
 {
+    // initialize hypre first
+    mfem::Hypre::Init();
+
     int rank, num_procs;
     RAPtor_MPI_Comm_rank(comm, &rank);
     RAPtor_MPI_Comm_size(comm, &num_procs);
@@ -101,7 +109,7 @@ raptor::ParCSRMatrix* mfem_dg_elasticity(raptor::ParVector& x_raptor,
 
     delete a;
     delete b;
-   
+
     delete space;
     delete collection;
     delete par_mesh;
@@ -114,7 +122,3 @@ void displ_func(const mfem::Vector& x, mfem::Vector& u)
     u = 0.0;
     u(u.Size()-1) = -0.2*x(0);
 }
-
-
-
-

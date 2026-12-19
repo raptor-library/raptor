@@ -1,8 +1,10 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
+#include "raptor/util/linalg/external/parmetis_wrapper.hpp"
 
 using namespace raptor;
 
@@ -30,7 +32,7 @@ TEST(Repartition, TestsInUtil)
     std::vector<int> row_sizes(num_procs);
     std::vector<int> row_displs(num_procs+1);
 
-    const char* filename = "../../../../test_data/random.pm";
+    const char* filename = RAPTOR_TEST_DATA_DIR "random.pm";
     ParCSRMatrix* A_orig = readParMatrix(filename);
     printf("A_orig %d, %d\n", A_orig->global_num_rows, A_orig->global_num_cols);
     ParVector x_orig(A_orig->global_num_rows, A_orig->local_num_rows);

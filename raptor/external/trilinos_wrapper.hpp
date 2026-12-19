@@ -1,46 +1,42 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #ifndef RAPTOR_TRILINOS_WRAPPER_H
 #define RAPTOR_TRILINOS_WRAPPER_H
 
-#include "core/types.hpp"
-#include "core/par_matrix.hpp"
-#include "core/comm_pkg.hpp"
+#include "raptor/core/types.hpp"
+#include "raptor/core/par_matrix.hpp"
+#include "raptor/core/par_vector.hpp"
 
-#include <MueLu_ConfigDefs.hpp>
-#include <Epetra_CrsMatrix.h>
-#include <ml_MultiLevelPreconditioner.h>
-#include <Xpetra_EpetraCrsMatrix.hpp>
-#include <AztecOO.h>
-#include <MueLu_EpetraOperator.hpp>
-#include <MueLu_CreateEpetraPreconditioner.hpp>
+#include <Teuchos_RCP.hpp>
+#include <Tpetra_CrsMatrix.hpp>
+#include <Tpetra_Vector.hpp>
+#include <MueLu_TpetraOperator.hpp>
 
-#include <MueLu.hpp>
-#include <MueLu_Level.hpp>
-#include <MueLu_MLParameterListInterpreter.hpp>
+namespace raptor {
 
-#include <Galeri_XpetraParameters.hpp>
-#include <Galeri_XpetraProblemFactory.hpp>
+// Tpetra types used by the wrapper (Tpetra's default ordinals and node)
+using tpetra_map_t = Tpetra::Map<>;
+using tpetra_crs_t = Tpetra::CrsMatrix<double>;
+using tpetra_vector_t = Tpetra::Vector<double>;
+using muelu_operator_t = MueLu::TpetraOperator<double>;
 
+// Copy a RAPtor vector/matrix into Tpetra (same row distribution)
+Teuchos::RCP<tpetra_vector_t> tpetra_convert(raptor::ParVector& x_rap,
+        RAPtor_MPI_Comm comm_mat = RAPtor_MPI_COMM_WORLD);
+Teuchos::RCP<tpetra_crs_t> tpetra_convert(raptor::ParCSRMatrix* A_rap,
+        RAPtor_MPI_Comm comm_mat = RAPtor_MPI_COMM_WORLD);
 
-typedef double Scalar;
-typedef int LocalOrdinal;
-typedef int GlobalOrdinal;
-typedef Xpetra::EpetraNode Node;
-#include <MueLu_UseShortNames.hpp>
+// Build a MueLu smoothed aggregation preconditioner for A and use it in a
+// stationary (fixed point) iteration on A x = b, starting from x = 0.
+// coords (optional) holds dim coordinates per local row, interleaved.
+// Returns the preconditioner; x holds the approximate solution.
+Teuchos::RCP<muelu_operator_t> create_muelu_hierarchy(
+        const Teuchos::RCP<tpetra_crs_t>& A, tpetra_vector_t& x,
+        const tpetra_vector_t& b, int dim = 2, const double* coords = NULL,
+        int num_iter = 100, double tol = 1e-07);
 
-using Teuchos::RCP;
-using Teuchos::rcp;
-
-using namespace raptor;
-
-Epetra_Vector* epetra_convert(raptor::ParVector& x_rap,
-                       RAPtor_MPI_Comm comm_mat = RAPtor_MPI_COMM_WORLD);
-Epetra_CrsMatrix* epetra_convert(raptor::ParCSRMatrix* A_rap,
-                       RAPtor_MPI_Comm comm_mat = RAPtor_MPI_COMM_WORLD);
-AztecOO* create_ml_hierarchy(Epetra_CrsMatrix* Ae, Epetra_Vector* xe, Epetra_Vector* be, int dim = 2, int* coords = NULL);
-
+}
 
 #endif
-

@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #ifndef RAPTOR_ML_PARMULTILEVEL_H
 #define RAPTOR_ML_PARMULTILEVEL_H
 
@@ -14,12 +15,6 @@
 #include "raptor/util/linalg/lapack_wrapper.hpp"
 #include <vector>
 
-#ifdef USING_HYPRE
-#include "_hypre_utilities.h"
-#include "HYPRE.h"
-#include "_hypre_parcsr_mv.h"
-#include "_hypre_parcsr_ls.h"
-#endif
 
 /**************************************************************
  *****   ParMultilevel Class

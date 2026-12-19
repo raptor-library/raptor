@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
 #include "raptor/util/writer.hpp"
@@ -15,7 +18,7 @@ int main(int argc, char** argv)
 }
 
 
-void comparse_single_block(const ParCSRMatrix & A, const ParBSRMatrix & B) {
+void compare_single_block(const ParCSRMatrix & A, const ParBSRMatrix & B) {
 }
 
 void handler(int signum, siginfo_t *si, void *vcontext) {

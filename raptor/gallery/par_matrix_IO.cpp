@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "par_matrix_IO.hpp"
 #include "matrix_IO.hpp"
@@ -7,12 +8,6 @@
 #include "limits.h"
 
 namespace {
-bool little_endian()
-{
-    int num = 1;
-    return (*(char *)&num == 1);
-}
-
 template <class T>
 void endian_swap(T *objp)
 {
@@ -50,6 +45,11 @@ ParCSRMatrix* readParMatrix(const char* filename,
     int sizeof_int32 = sizeof(code);
 
     FILE* ifile = fopen(filename, "rb");
+    if (ifile == NULL)
+    {
+        fprintf(stderr, "Error opening file %s\n", filename);
+        return NULL;
+    }
     if (fseek(ifile, 0, SEEK_SET)) printf("Error seeking beginning of file\n"); 
     
     // Read code, and determine if little endian, or if long int

@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #include <mpi.h>
 #include <math.h>
 #include <stdlib.h>
@@ -9,6 +10,9 @@
 #include "clear_cache.hpp"
 
 #include "raptor/raptor.hpp"
+#ifdef USING_MFEM
+#include "raptor/external/mfem_wrapper.hpp"
+#endif
 using namespace raptor;
 
 void time_AP(ParCSRMatrix* A, ParCSRMatrix* P, int n_tests, bool tap, const char* name)
@@ -161,7 +165,6 @@ int main(int argc, char* argv[])
     ParCSRMatrix* A = NULL;
     ParVector x;
     ParVector b;
-    //int num_variables;
 
     if (argc > 1)
     {
@@ -209,6 +212,7 @@ int main(int argc, char* argv[])
     else if (system == 2)
     {
         const char* mesh_file = argv[2];
+        int num_variables = 1;
         int mfem_system = 0;
         int order = 2;
         int seq_refines = 1;
@@ -250,7 +254,7 @@ int main(int argc, char* argv[])
                         seq_refines, par_refines);
                 break;
             case 3:
-                A = mfem_adaptive_laplacian(x, b, mesh_file, order);
+                A = mfem_adaptive_laplacian(x, b, mesh_file, order, max_dofs);
                 x.set_const_value(1.0);
                 A->mult(x, b);
                 x.set_const_value(0.0);

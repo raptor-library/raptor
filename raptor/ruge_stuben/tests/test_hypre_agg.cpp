@@ -1,15 +1,17 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include <iostream>
 #include <fstream>
 
 #include "gtest/gtest.h"
 
+#include "raptor/raptor.hpp"
 #ifdef USING_MFEM
 #include "raptor_mfem_config.hpp"
+#include "raptor/external/mfem_wrapper.hpp"
 #endif
-#include "raptor/raptor.hpp"
 #include "raptor/tests/hypre_compare.hpp"
 
 using namespace raptor;

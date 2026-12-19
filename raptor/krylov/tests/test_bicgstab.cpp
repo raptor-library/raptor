@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
@@ -30,7 +31,7 @@ TEST(BiCGStabTest, TestsInKrylov)
 
     BiCGStab(A, x, b, residuals);   
 
-    FILE* f = fopen("../../../../test_data/bicgstab_res.txt", "r");
+    FILE* f = fopen(RAPTOR_TEST_DATA_DIR "bicgstab_res.txt", "r");
     double res;
     for (int i = 0; i < 30; i++)
     {

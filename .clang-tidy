@@ -1,0 +1,10 @@
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  misc-*,
+  modernize-*,
+  mpi-*,
+  portability-*,
+  readability-*,
+  -readability-braces-around-statements

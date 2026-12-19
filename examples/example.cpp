@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, Raptor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #include <mpi.h>
 #include <math.h>
 #include <stdlib.h>
@@ -76,7 +77,7 @@ int main(int argc, char *argv[])
     {
         ParCSRMatrix* Al = ml->levels[i]->A;
         lcl_nnz = Al->local_nnz;
-        MPI_Reduce(&lcl_nnz, &nnz, 1, MPI_LONG, MPI_SUM, 0, MPI_COMM_WORLD);
+        MPI_Reduce(&lcl_nnz, &nnz, 1, MPI_INT64_T, MPI_SUM, 0, MPI_COMM_WORLD);
         if (rank == 0) std::cout << i << "\t" << Al->global_num_rows << "\t" << nnz << std::endl;
     }
 

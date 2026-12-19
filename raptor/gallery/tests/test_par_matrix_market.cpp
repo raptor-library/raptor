@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
@@ -22,8 +23,10 @@ TEST(ParAnisoTest, TestsInGallery)
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &num_procs);
 
-    const char* f_in = "../../../../test_data/sas_P0.mtx";
-    const char* f_out = "../../../../test_data/sas_P0_out.mtx";
+    const char* f_in = RAPTOR_TEST_DATA_DIR "sas_P0.mtx";
+    // avoid sharing a file name
+    std::string out_name = "par_matrix_market_out_n" + std::to_string(num_procs) + ".mtx";
+    const char* f_out = out_name.c_str();
 
     ParCSRMatrix* Amm = read_par_mm(f_in);
 

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 // EXPECT_EQ and ASSERT_EQ are macros
 // EXPECT_EQ test execution and continues even if there is a failure
 // ASSERT_EQ test execution and aborts if there is a failure
@@ -23,12 +26,12 @@ TEST(StrengthTest, TestsIntests)
     CSRMatrix* S;
     CSRMatrix* S_rap;
 
-    const char* A0_fn = "../../../test_data/aniso.pm";
-    const char* S0_fn = "../../../test_data/aniso_S.pm";
-    const char* SS0_fn = "../../../test_data/aniso_SS.pm";
-    const char* A1_fn = "../../../test_data/laplacian.pm";
-    const char* S1_fn = "../../../test_data/laplacian_S.pm";
-    const char* SS1_fn = "../../../test_data/laplacian_SS.pm";
+    const char* A0_fn = RAPTOR_TEST_DATA_DIR "aniso.pm";
+    const char* S0_fn = RAPTOR_TEST_DATA_DIR "aniso_S.pm";
+    const char* SS0_fn = RAPTOR_TEST_DATA_DIR "aniso_SS.pm";
+    const char* A1_fn = RAPTOR_TEST_DATA_DIR "laplacian.pm";
+    const char* S1_fn = RAPTOR_TEST_DATA_DIR "laplacian_S.pm";
+    const char* SS1_fn = RAPTOR_TEST_DATA_DIR "laplacian_SS.pm";
 
     A = readMatrix(A0_fn);
     S = readMatrix(S0_fn);

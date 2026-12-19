@@ -1,13 +1,21 @@
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
+// Adapted from the MFEM examples (https://mfem.org), Copyright (c) Lawrence
+// Livermore National Security, LLC; MFEM is distributed under BSD-3-Clause.
 #include "external/mfem_wrapper.hpp"
 
 using namespace mfem;
 
 // Create MFEM Laplacian System and convert to RAPtor format
-raptor::ParCSRMatrix* mfem_laplacian(raptor::ParVector& x_raptor, 
-        raptor::ParVector& b_raptor, const char* mesh_file, 
+raptor::ParCSRMatrix* raptor::mfem_laplacian(raptor::ParVector& x_raptor,
+        raptor::ParVector& b_raptor, const char* mesh_file,
         const int order, const int seq_n_refines, const int par_n_refines,
         const RAPtor_MPI_Comm comm)
 {
+    // initialize hypre first
+    mfem::Hypre::Init();
+
     int rank, num_procs;
     RAPtor_MPI_Comm_rank(comm, &rank);
     RAPtor_MPI_Comm_size(comm, &num_procs);

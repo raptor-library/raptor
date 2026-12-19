@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #ifndef RAPTOR_UTIL_LINALG_LAPACK_WRAPPER_HPP
 #define RAPTOR_UTIL_LINALG_LAPACK_WRAPPER_HPP
 
@@ -11,7 +12,7 @@ namespace raptor
 /**
  * Compute the Moore-Penrose pseudoinverse of a dense row-major matrix.
  *
- * The input and ouput martrix is row-major
+ * The input and output matrix is row-major
  * Singular values <= rcond * largest_singular_value are truncated.  
  * negative rcond selects max(rows, cols) * machine eps.
  */

@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include <iostream>
 #include <fstream>
@@ -54,8 +55,8 @@ TEST(TestHypreInterpolation, TestsInRuge_Stuben)
     std::vector<HYPRE_BigInt> coarse_pnts_gbl;
     coarse_pnts_gbl.resize(num_procs + 1);
 
-    const char* A0_fn = "../../../../test_data/rss_A0.pm";
-    const char* A1_fn = "../../../../test_data/rss_A1.pm";
+    const char* A0_fn = RAPTOR_TEST_DATA_DIR "rss_A0.pm";
+    const char* A1_fn = RAPTOR_TEST_DATA_DIR "rss_A1.pm";
 
 
     // TEST LEVEL 0

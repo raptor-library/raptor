@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #include <cmath>
 #include <cstdio>
 #include <vector>
@@ -67,9 +68,9 @@ TEST(TestParBSRSmoothedAggregation, MultilevelElasticity)
     MPI_Comm_size(MPI_COMM_WORLD, &num_procs);
 
     const char* matrix_filename =
-            "../../../../test_data/linear_elasticity_3D_A_csr.pm";
+            RAPTOR_TEST_DATA_DIR "linear_elasticity_3D_A_csr.pm";
     const char* candidate_filename =
-            "../../../../test_data/linear_elasticity_3D_candidates.pm";
+            RAPTOR_TEST_DATA_DIR "linear_elasticity_3D_candidates.pm";
 
     ParCSRMatrix* A_csr = readParMatrix(matrix_filename);
     ASSERT_NE(A_csr, nullptr);

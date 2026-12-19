@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #include <mpi.h>
 #include <math.h>
 #include <stdlib.h>
@@ -175,7 +176,7 @@ int main(int argc, char *argv[])
     std::vector<double> weights(A->local_num_rows);
     srand(time(NULL) + rank);
     for (int r = 0; r < A->local_num_rows; r++)
-        weights[r] = rand() / RAND_MAX;
+        weights[r] = (double)rand() / RAND_MAX;
 
 
     // PROFILES SETUP AND SOLVE TIMES

@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #include <mpi.h>
 #include <math.h>
 #include <stdlib.h>
@@ -39,7 +40,6 @@ int main(int argc, char *argv[])
     int dim = 3;
     int n = 5;
     int system = 0;
-    //int num_variables = 1;
 
     if (argc > 1)
     {
@@ -129,6 +129,7 @@ int main(int argc, char *argv[])
     else if (system == 2)
     {
         const char* mesh_file = argv[2];
+        int num_variables = 1;
         int mfem_system = 0;
         int order = 2;
         int seq_refines = 1;
@@ -159,7 +160,6 @@ int main(int argc, char *argv[])
                 A = mfem_grad_div(x, b, mesh_file, order, seq_refines, par_refines);
                 break;
             case 2:
-                strong_threshold = 0.5;
                 A = mfem_linear_elasticity(x, b, &num_variables, mesh_file, order,
                         seq_refines, par_refines);
                 break;
@@ -171,8 +171,10 @@ int main(int argc, char *argv[])
                 break;
             case 4:
                 A = mfem_dg_diffusion(x, b, mesh_file, order, seq_refines, par_refines);
+                break;
             case 5:
                 A = mfem_dg_elasticity(x, b, &num_variables, mesh_file, order, seq_refines, par_refines);
+                break;
         }
     }
 #endif

@@ -1,5 +1,6 @@
-// Copyright (c) 2015, Raptor Developer Team, University of Illinois at Urbana-Champaign
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #include "par_candidates.hpp"
 #include <stdexcept>
 
@@ -113,7 +114,7 @@ static T* fit_candidates_helper(T* A,
             num_aggs_per_proc.data(), 1, RAPtor_MPI_INT,
             A->comm->mpi_comm);
     
-    // the compact global ID of the first agggregate owned by each rank
+    // the compact global ID of the first aggregate owned by each rank
     int first_local_agg = 0;
     for (int i = 0; i < rank; i++)
     {

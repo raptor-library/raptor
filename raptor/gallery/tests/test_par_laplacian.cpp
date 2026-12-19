@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
@@ -28,7 +29,7 @@ TEST(ParLaplacianTest, TestsInGallery)
     double* stencil = laplace_stencil_27pt();
     ParCSRMatrix* A_sten = par_stencil_grid(stencil, grid, 3);
 
-    ParCSRMatrix* A_io = readParMatrix("../../../../test_data/laplacian27.pm");
+    ParCSRMatrix* A_io = readParMatrix(RAPTOR_TEST_DATA_DIR "laplacian27.pm");
 
     // Compare shapes
     ASSERT_EQ(A_io->global_num_rows, A_sten->global_num_rows);

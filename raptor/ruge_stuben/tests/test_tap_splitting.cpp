@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include <iostream>
 #include <fstream>
@@ -34,11 +35,11 @@ TEST(TestTAPSplitting, TestsInRuge_Stuben)
 
     ParCSRMatrix* S;
 
-    const char* S0_fn = "../../../../test_data/rss_S0.pm";
-    const char* S1_fn = "../../../../test_data/rss_S1.pm";
-    const char* cf0_fn = "../../../../test_data/rss_cf0.txt";
-    const char* cf1_fn = "../../../../test_data/rss_cf1.txt";
-    const char* weights_fn = "../../../../test_data/weights.txt";
+    const char* S0_fn = RAPTOR_TEST_DATA_DIR "rss_S0.pm";
+    const char* S1_fn = RAPTOR_TEST_DATA_DIR "rss_S1.pm";
+    const char* cf0_fn = RAPTOR_TEST_DATA_DIR "rss_cf0.txt";
+    const char* cf1_fn = RAPTOR_TEST_DATA_DIR "rss_cf1.txt";
+    const char* weights_fn = RAPTOR_TEST_DATA_DIR "weights.txt";
     int n_items_read;
 
     // TEST LEVEL 0

@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
@@ -32,9 +33,9 @@ TEST(TestTAPMIS, TestsInAggregation)
     ParCSRMatrix* S;
     int n_items_read;
 
-    const char* S0_fn = "../../../../test_data/sas_S0.pm";
-    const char* mis0_fn = "../../../../test_data/sas_mis0.txt";
-    const char* weights_fn = "../../../../test_data/weights.txt";
+    const char* S0_fn = RAPTOR_TEST_DATA_DIR "sas_S0.pm";
+    const char* mis0_fn = RAPTOR_TEST_DATA_DIR "sas_mis0.txt";
+    const char* weights_fn = RAPTOR_TEST_DATA_DIR "weights.txt";
 
     S = readParMatrix(S0_fn);
     S->tap_comm = new TAPComm(S->partition, S->off_proc_column_map,

@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #include <mpi.h>
 #include <math.h>
 #include <stdlib.h>
@@ -9,6 +10,9 @@
 #include "clear_cache.hpp"
 
 #include "raptor/raptor.hpp"
+#ifdef USING_MFEM
+#include "raptor/external/mfem_wrapper.hpp"
+#endif
 
 using namespace raptor;
 int main(int argc, char* argv[])
@@ -151,8 +155,8 @@ int main(int argc, char* argv[])
     {
         A->tap_comm = new TAPComm(A->partition, A->off_proc_column_map,
                 A->on_proc_column_map);
-        x = ParVector(A->global_num_cols, A->on_proc_num_cols, A->partition->first_local_col);
-        b = ParVector(A->global_num_rows, A->local_num_rows, A->partition->first_local_row);
+        x = ParVector(A->global_num_cols, A->on_proc_num_cols);
+        b = ParVector(A->global_num_rows, A->local_num_rows);
         x.set_rand_values();
         A->mult(x, b);
         x.set_const_value(0.0);

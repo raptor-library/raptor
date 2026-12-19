@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #ifndef RAPTOR_PAR_AIR_SOLVER_HPP
 #define RAPTOR_PAR_AIR_SOLVER_HPP
@@ -18,8 +19,6 @@ struct ParAIRSolver : ParMultilevel {
 	             relax_t relax_type_ = FCJacobi) :
 		ParMultilevel(strong_threshold_, strength_type_, relax_type_),
 		coarsen_type(coarsen_type_),
-		interp_type(interp_type_),
-		restrict_type(restrict_type_),
 		variables(nullptr)
 	{
 		num_variables = 1;
@@ -39,8 +38,6 @@ private:
 	void init_coarse_vectors();
 
 	coarsen_t coarsen_type;
-	interp_t interp_type;
-	restrict_t restrict_type;
 	int *variables;
 };
 

@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 #ifndef RAPTOR_HPP
 #define RAPTOR_HPP
 
@@ -44,17 +45,6 @@
 #ifndef NO_MPI
     #include "gallery/par_matrix_IO.hpp"
     #include "gallery/par_matrix_market.hpp"
-#endif
-
-// External 
-#ifdef USING_HYPRE
-    #include "external/hypre_wrapper.hpp"
-#endif
-#ifdef USING_MFEM
-    #include "external/mfem_wrapper.hpp"
-#endif
-#ifdef USING_PETSC
-    #include "external/petsc_wrapper.hpp"
 #endif
 
 // RugeStuben classes
@@ -104,12 +94,6 @@
 // Repartitioning matrix methods
 #ifndef NO_MPI
 #include "util/linalg/repartition.hpp"
-#endif
-#ifdef USING_PTSCOTCH
-    #include "util/linalg/external/ptscotch_wrapper.hpp"
-#endif
-#ifdef USING_PARMETIS
-    #include "util/linalg/external/parmetis_wrapper.hpp"
 #endif
 
 // Preconditioning Methods

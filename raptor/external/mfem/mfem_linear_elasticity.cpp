@@ -1,7 +1,11 @@
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
+// Adapted from MFEM example ex2p (https://mfem.org), Copyright (c) Lawrence
+// Livermore National Security, LLC; MFEM is distributed under BSD-3-Clause.
 #include "external/mfem_wrapper.hpp"
 
-// basically MFEM ex2p
-// two material constants are set to be 1 and 1 
+// two material constants are set to be 1 and 1
 using namespace mfem;
 
 class ElasticityBilinearForm : public ParBilinearForm
@@ -91,14 +95,17 @@ static void get_rigid_body_candidates(
 }
 
 // Create an MFEM Linear Elasticity Matrix and convert to Raptor format
-raptor::ParCSRMatrix* mfem_linear_elasticity(raptor::ParVector& x_raptor, 
+raptor::ParCSRMatrix* raptor::mfem_linear_elasticity(raptor::ParVector& x_raptor,
         raptor::ParVector& b_raptor, int* num_variables,
-        const char* mesh_file, int order, int seq_n_refines, 
+        const char* mesh_file, int order, int seq_n_refines,
         int par_n_refines, RAPtor_MPI_Comm comm,
         std::vector<double>* rigid_body_candidates,
-        int* num_rigid_body_candidates, bool static_cond, 
+        int* num_rigid_body_candidates, bool static_cond,
         double material_contrast)
 {
+    // initialize hypre first
+    mfem::Hypre::Init();
+
     int rank, num_procs;
     RAPtor_MPI_Comm_rank(comm, &rank);
     RAPtor_MPI_Comm_size(comm, &num_procs);
@@ -221,7 +228,7 @@ raptor::ParCSRMatrix* mfem_linear_elasticity(raptor::ParVector& x_raptor,
 
     delete a;
     delete b;
-   
+
     delete space;
     delete collection;
     delete par_mesh;

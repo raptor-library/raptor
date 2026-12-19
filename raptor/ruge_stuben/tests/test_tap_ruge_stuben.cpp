@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include <iostream>
 #include <fstream>
@@ -45,7 +46,7 @@ TEST(TestTAPRugeStuben, TestsInRuge_Stuben)
     // Read in weights
     int max_n = 5000;
     std::vector<double> weights(max_n);
-    const char* weights_fn = "../../../../test_data/weights.txt";
+    const char* weights_fn = RAPTOR_TEST_DATA_DIR "weights.txt";
     FILE* f = fopen(weights_fn, "r");
     for (int i = 0; i < max_n; i++)
     {
@@ -54,9 +55,9 @@ TEST(TestTAPRugeStuben, TestsInRuge_Stuben)
     }
     fclose(f);
 
-    const char* A0_fn = "../../../../test_data/rss_A0.pm";
-    const char* A1_fn = "../../../../test_data/rss_A1.pm";
-    const char* A2_fn = "../../../../test_data/rss_A2.pm";
+    const char* A0_fn = RAPTOR_TEST_DATA_DIR "rss_A0.pm";
+    const char* A1_fn = RAPTOR_TEST_DATA_DIR "rss_A1.pm";
+    const char* A2_fn = RAPTOR_TEST_DATA_DIR "rss_A2.pm";
 
     // Test Level 0
     A = readParMatrix(A0_fn);

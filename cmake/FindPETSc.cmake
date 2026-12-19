@@ -22,7 +22,7 @@
 # For details see the accompanying COPYING-CMAKE-SCRIPTS file.
 #
 
-cmake_policy(VERSION 3.3)
+cmake_policy(VERSION 3.18)
 
 set(PETSC_VALID_COMPONENTS
   C
@@ -278,7 +278,8 @@ int main(int argc,char *argv[]) {
   return 0;
 }
 ")
-    multipass_source_runs ("${includes}" "${libraries}" "${_PETSC_TEST_SOURCE}" ${runs} "${PETSC_LANGUAGE_BINDINGS}")
+    # PETSc built with MPI compiler wrappers does not record the MPI paths
+    multipass_source_runs ("${includes};${MPI_C_INCLUDE_DIRS}" "${libraries};${MPI_C_LIBRARIES}" "${_PETSC_TEST_SOURCE}" ${runs} "${PETSC_LANGUAGE_BINDINGS}")
     if (${${runs}})
       set (PETSC_EXECUTABLE_RUNS "YES" CACHE BOOL
         "Can the system successfully run a PETSc executable?  This variable can be manually set to \"YES\" to force CMake to accept a given PETSc configuration, but this will almost always result in a broken build.  If you change PETSC_DIR, PETSC_ARCH, or PETSC_CURRENT you would have to reset this variable." FORCE)
@@ -344,3 +345,12 @@ find_package_handle_standard_args (PETSc
   REQUIRED_VARS PETSC_INCLUDES PETSC_LIBRARIES PETSC_EXECUTABLE_RUNS
   VERSION_VAR PETSC_VERSION
   FAIL_MESSAGE "PETSc could not be found.  Be sure to set PETSC_DIR and PETSC_ARCH.")
+
+# Imported target for RAPtor in the raptor:: namespace
+# to avoid conflicts with targets using RAPtor
+if (PETSC_FOUND AND NOT TARGET raptor::petsc)
+    add_library(raptor::petsc INTERFACE IMPORTED)
+    set_target_properties(raptor::petsc PROPERTIES
+        INTERFACE_INCLUDE_DIRECTORIES "${PETSC_INCLUDES}"
+        INTERFACE_LINK_LIBRARIES "${PETSC_LIBRARIES}")
+endif()

@@ -1,5 +1,6 @@
-// Copyright (c) 2015-2017, RAPtor Developer Team
-// License: Simplified BSD, http://opensource.org/licenses/BSD-2-Clause
+// SPDX-FileCopyrightText: RAPtor Core Developers
+// SPDX-License-Identifier: BSD-2-Clause
+// See LICENSE.txt in the top-level directory for the full license.
 
 #include "gtest/gtest.h"
 #include "raptor/raptor.hpp"
@@ -17,8 +18,8 @@ int main(int argc, char** argv)
 
 TEST(MatrixTest, TestsInCore)
 {
-    CSRMatrix* A = readMatrix("../../../../test_data/aniso.pm");
-    CSRMatrix* AT_py = readMatrix("../../../../test_data/aniso_T.pm");
+    CSRMatrix* A = readMatrix(RAPTOR_TEST_DATA_DIR "aniso.pm");
+    CSRMatrix* AT_py = readMatrix(RAPTOR_TEST_DATA_DIR "aniso_T.pm");
     CSRMatrix* AT = (CSRMatrix*) A->transpose();
     A->sort();
     AT->sort();
@@ -28,8 +29,8 @@ TEST(MatrixTest, TestsInCore)
     delete AT_py;
     delete AT;
 
-    A = readMatrix("../../../../test_data/laplacian.pm");
-    AT_py = readMatrix("../../../../test_data/laplacian_T.pm");
+    A = readMatrix(RAPTOR_TEST_DATA_DIR "laplacian.pm");
+    AT_py = readMatrix(RAPTOR_TEST_DATA_DIR "laplacian_T.pm");
     AT = (CSRMatrix*) A->transpose();
     A->sort();
     AT->sort();
