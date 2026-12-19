@@ -19,3 +19,8 @@ cmake --build build-python
 ```bash
 PYTHONPATH=build-python mpiexec -n 4 python python/examples/laplacian.py
 ```
+
+## mpi4py
+
+mpi4py can be imported before or after RAPtor
+(see `examples/laplacian_mpi4py.py`).  RAPtor currently uses `MPI_COMM_WORLD`.
