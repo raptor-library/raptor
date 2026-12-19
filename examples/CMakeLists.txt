@@ -12,7 +12,7 @@ if (WITH_MPI)
         benchmark_setup benchmark_solve coo_example csr_example example
         matop_example)
     list(APPEND mfem_examples
-        benchmark_amg benchmark_matmult benchmark_matops benchmark_pcg
+        benchmark_amg benchmark_amg_spgemm benchmark_matmult benchmark_matops benchmark_pcg
         benchmark_reader benchmark_setup_sweeps benchmark_spgemm_overlap
         benchmark_spmv_overlap benchmark_tap_spgemm benchmark_tap_spmv
         model_tap_steps profile_tap_amg profile_tap_rss profile_tap_sas
