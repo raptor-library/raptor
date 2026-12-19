@@ -173,6 +173,39 @@ NB_MODULE(_raptor, m)
         .def_rw("solve_tol", &ParMultilevel::solve_tol)
         .def("get_residuals", &ParMultilevel::get_residuals);
 
-    nb::class_<ParRugeStubenSolver, ParMultilevel>(m, "RugeStubenSolver")
-        .def(nb::init<double>(), nb::arg("strong_threshold") = 0.25);
+    nb::enum_<strength_t>(m, "strength_t")
+        .value("Classical", Classical)
+        .value("Symmetric", Symmetric)
+        .export_values();
+
+    nb::enum_<coarsen_t>(m, "coarsen_t")
+        .value("RS", RS)
+        .value("CLJP", CLJP)
+        .value("Falgout", Falgout)
+        .value("PMIS", PMIS)
+        .value("HMIS", HMIS)
+        .export_values();
+
+    nb::enum_<interp_t>(m, "interp_t")
+        .value("Direct", Direct)
+        .value("ModClassical", ModClassical)
+        .value("Extended", Extended)
+        .value("OnePoint", OnePoint)
+        .export_values();
+
+    nb::enum_<relax_t>(m, "relax_t")
+        .value("Jacobi", Jacobi)
+        .value("SOR", SOR)
+        .value("SSOR", SSOR)
+        .value("FCJacobi", FCJacobi)
+        .value("BlockJacobi", BlockJacobi)
+        .export_values();
+
+    nb::class_<ParRugeStubenSolver, ParMultilevel>(m, "ParRugeStubenSolver")
+        .def(nb::init<double, coarsen_t, interp_t, strength_t, relax_t>(),
+                nb::arg("strong_threshold") = 0.0,
+                nb::arg("coarsen_type") = RS,
+                nb::arg("interp_type") = Direct,
+                nb::arg("strength_type") = Classical,
+                nb::arg("relax_type") = SOR);
 }
