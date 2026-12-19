@@ -170,11 +170,12 @@ cmake --build build --target docs
 <pre>
 @MISC{raptor2026,
       author = {Bienz, Amanda and Olson, Luke N. and Lockhart, Shelby and
-                Reisner, Andrew and Southworth, Ben and Shen, Taoli},
+                Reisner, Andrew and Southworth, Ben and Shen, Taoli and
+                Schroder, Jacob B.},
       title = {{RAPtor}: parallel algebraic multigrid v1.0},
       year = {2026},
       url = {https://github.com/raptor-library/raptor},
-      note = {Release 1.0}
+      note = {v1.0}
       }
 </pre>
 
