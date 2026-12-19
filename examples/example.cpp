@@ -77,7 +77,7 @@ int main(int argc, char *argv[])
     {
         ParCSRMatrix* Al = ml->levels[i]->A;
         lcl_nnz = Al->local_nnz;
-        MPI_Reduce(&lcl_nnz, &nnz, 1, MPI_LONG, MPI_SUM, 0, MPI_COMM_WORLD);
+        MPI_Reduce(&lcl_nnz, &nnz, 1, MPI_INT64_T, MPI_SUM, 0, MPI_COMM_WORLD);
         if (rank == 0) std::cout << i << "\t" << Al->global_num_rows << "\t" << nnz << std::endl;
     }
 
