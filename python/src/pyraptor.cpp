@@ -5,6 +5,7 @@
 // Python bindings for RAPtor with nanobind
 
 #include <nanobind/nanobind.h>
+#include <nanobind/ndarray.h>
 #include <nanobind/stl/vector.h>
 
 #include "raptor/raptor.hpp"
@@ -70,7 +71,16 @@ NB_MODULE(_raptor, m)
         .def_ro("local_n", &ParVector::local_n)
         .def("set_const_value", &ParVector::set_const_value)
         .def("set_rand_values", &ParVector::set_rand_values)
-        .def("norm", &ParVector::norm, nb::arg("p") = 2);
+        .def("norm", &ParVector::norm, nb::arg("p") = 2)
+        // numpy view of the local values (no copy); this keeps the ParVector alive
+        .def_prop_ro("array", [](ParVector& v) {
+                return nb::ndarray<nb::numpy, double, nb::ndim<1>>(
+                        v.local.data(), {(size_t) v.local.size()}, nb::handle());
+            }, nb::rv_policy::reference_internal)
+        // np.asarray(x) returns the same view
+        .def("__array__", [](nb::handle self, nb::handle, nb::handle) {
+                return self.attr("array");
+            }, nb::arg("dtype") = nb::none(), nb::arg("copy") = nb::none());
 
     nb::class_<ParCSRMatrix>(m, "ParCSRMatrix")
         .def_ro("global_num_rows", &ParCSRMatrix::global_num_rows)
