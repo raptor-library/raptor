@@ -3,6 +3,7 @@ message: "If you use RAPtor, please cite it as below."
 type: software
 title: "RAPtor: parallel algebraic multigrid"
 version: "1.0"
+date-released: "2026-12-18"
 license: BSD-2-Clause
 repository-code: "https://github.com/raptor-library/raptor"
 url: "https://raptor-library.github.io/raptor/"
