@@ -18,8 +18,7 @@ iterations = ml.solve(x, b)
 
 if raptor.comm_rank() == 0:
     res = ml.get_residuals()
+    print(ml)
     print(f"number of ranks: {raptor.comm_size()}\n"
-          f"number of rows: {A.global_num_rows}\n"
-          f"number of levels: {ml.num_levels}\n"
           f"number of iterations: {iterations}\n"
           f"residual history: {res[0]:.2e} -> {res[iterations]:.2e}")

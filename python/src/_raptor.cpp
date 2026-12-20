@@ -7,7 +7,11 @@
 #include <nanobind/nanobind.h>
 #include <nanobind/ndarray.h>
 #include <nanobind/stl/optional.h>
+#include <nanobind/stl/string.h>
 #include <nanobind/stl/vector.h>
+
+#include <cstdio>
+#include <string>
 
 #include "raptor/raptor.hpp"
 
@@ -111,6 +115,56 @@ static ParCSRMatrix* par_csr_from_local(int_array indptr, int_array indices,
     return A;
 }
 
+// Set up the hierarchy and get the global nnz of each level.
+static void multilevel_setup(nb::handle self, ParCSRMatrix* A)
+{
+    ParMultilevel& ml = nb::cast<ParMultilevel&>(self);
+    ml.setup(A);
+
+    std::vector<long> nnz(ml.num_levels);
+    for (int i = 0; i < ml.num_levels; i++)
+    {
+        long _local_nnz = ml.levels[i]->A->local_nnz;
+        MPI_Allreduce(&_local_nnz, &nnz[i], 1, MPI_LONG, MPI_SUM, MPI_COMM_WORLD);
+    }
+    nb::setattr(self, "_level_nnz", nb::cast(nnz));
+}
+
+// pyamg print format of the hierarchy
+static std::string multilevel_str(nb::handle self)
+{
+    ParMultilevel& ml = nb::cast<ParMultilevel&>(self);
+    std::string name = nb::cast<std::string>(self.type().attr("__name__"));
+    if (!nb::hasattr(self, "_level_nnz"))
+        return name + " (not set up)";
+    std::vector<long> nnz = nb::cast<std::vector<long>>(self.attr("_level_nnz"));
+
+    double rows_total = 0, nnz_total = 0;
+    for (int i = 0; i < ml.num_levels; i++)
+    {
+        rows_total += ml.levels[i]->A->global_num_rows;
+        nnz_total += nnz[i];
+    }
+
+    char line[128];
+    std::string out = name + "\n";
+    std::snprintf(line, sizeof(line), "Number of Levels:     %d\n", ml.num_levels);
+    out += line;
+    std::snprintf(line, sizeof(line), "Operator Complexity:  %.3f\n", nnz_total / nnz[0]);
+    out += line;
+    std::snprintf(line, sizeof(line), "Grid Complexity:      %.3f\n",
+            rows_total / ml.levels[0]->A->global_num_rows);
+    out += line;
+    out += "  level   unknowns     nonzeros\n";
+    for (int i = 0; i < ml.num_levels; i++)
+    {
+        std::snprintf(line, sizeof(line), "  %5d %10d %12ld [%5.2f%%]\n", i,
+                ml.levels[i]->A->global_num_rows, nnz[i], 100.0 * nnz[i] / nnz_total);
+        out += line;
+    }
+    return out;
+}
+
 NB_MODULE(_raptor, m)
 {
     m.doc() = "Python bindings for RAPtor";
@@ -177,8 +231,9 @@ NB_MODULE(_raptor, m)
         .def_ro("A", &ParLevel::A, nb::rv_policy::reference_internal)
         .def_ro("P", &ParLevel::P, nb::rv_policy::reference_internal);
 
-    nb::class_<ParMultilevel>(m, "ParMultilevel")
-        .def("setup", &ParMultilevel::setup)
+    nb::class_<ParMultilevel>(m, "ParMultilevel", nb::dynamic_attr())
+        .def("setup", &multilevel_setup, nb::arg("A"))
+        .def("__str__", &multilevel_str)
         .def("solve", &ParMultilevel::solve, nb::arg("x"), nb::arg("b"))
         .def_ro("num_levels", &ParMultilevel::num_levels)
         .def_rw("max_iterations", &ParMultilevel::max_iterations)
