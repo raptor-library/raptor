@@ -94,11 +94,6 @@ void CG(CSRMatrix* A, Vector& x, Vector& b, std::vector<double>& res, double tol
         printf("Max Iterations Reached.\n");
         printf("2 Norm of Residual: %lg\n\n", norm_r);
     }
-    else
-    {
-        printf("%d Iteration required to converge\n", iter);
-        printf("2 Norm of Residual: %lg\n\n", norm_r);
-    }
 
     return;
 }
