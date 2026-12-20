@@ -154,6 +154,13 @@ NB_MODULE(_raptor, m)
         .def_ro("local_num_rows", &ParCSRMatrix::local_num_rows)
         .def_ro("on_proc_num_cols", &ParCSRMatrix::on_proc_num_cols)
         .def_prop_ro("first_local_row", [](ParCSRMatrix& A) { return A.partition->first_local_row; })
+        .def_ro("local_nnz", &ParCSRMatrix::local_nnz)
+        // note: collective
+        .def("global_nnz", [](ParCSRMatrix& A) {
+            long lcl_nnz = A.local_nnz, nnz;
+            MPI_Allreduce(&lcl_nnz, &nnz, 1, MPI_LONG, MPI_SUM, MPI_COMM_WORLD);
+            return nnz;
+        })
         .def("mult", [](ParCSRMatrix& A, ParVector& x, ParVector& b) { A.mult(x, b); })
         .def_static("from_local_csr", &par_csr_from_local,
                 nb::arg("indptr"), nb::arg("indices"), nb::arg("data"),
@@ -165,12 +172,30 @@ NB_MODULE(_raptor, m)
 
     m.def("laplacian_2d", &laplacian_2d, nb::arg("n"), nb::rv_policy::take_ownership);
 
+    // level of the hierarchy
+    nb::class_<ParLevel>(m, "ParLevel")
+        .def_ro("A", &ParLevel::A, nb::rv_policy::reference_internal)
+        .def_ro("P", &ParLevel::P, nb::rv_policy::reference_internal);
+
     nb::class_<ParMultilevel>(m, "ParMultilevel")
         .def("setup", &ParMultilevel::setup)
         .def("solve", &ParMultilevel::solve, nb::arg("x"), nb::arg("b"))
         .def_ro("num_levels", &ParMultilevel::num_levels)
         .def_rw("max_iterations", &ParMultilevel::max_iterations)
         .def_rw("solve_tol", &ParMultilevel::solve_tol)
+        // hierarchy settings
+        .def_rw("max_levels", &ParMultilevel::max_levels)
+        .def_rw("max_coarse", &ParMultilevel::max_coarse)
+        .def_rw("num_smooth_sweeps", &ParMultilevel::num_smooth_sweeps)
+        .def_rw("relax_weight", &ParMultilevel::relax_weight)
+        // levels[i] view
+        .def_prop_ro("levels", [](nb::handle self) {
+            ParMultilevel& ml = nb::cast<ParMultilevel&>(self);
+            nb::list levels;
+            for (int i = 0; i < ml.num_levels; i++)
+                levels.append(nb::cast(ml.levels[i], nb::rv_policy::reference_internal, self));
+            return levels;
+        })
         .def("get_residuals", &ParMultilevel::get_residuals);
 
     nb::enum_<strength_t>(m, "strength_t")

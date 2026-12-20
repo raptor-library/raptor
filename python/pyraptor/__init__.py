@@ -6,7 +6,7 @@ from ._raptor import (
     # vectors and matrices
     ParVector, ParCSRMatrix, laplacian_2d,
     # solvers
-    ParMultilevel, ParRugeStubenSolver, ParSmoothedAggregationSolver,
+    ParLevel, ParMultilevel, ParRugeStubenSolver, ParSmoothedAggregationSolver,
     # options
     strength_t, Classical, Symmetric,
     coarsen_t, RS, CLJP, Falgout, PMIS, HMIS,
