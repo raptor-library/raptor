@@ -108,11 +108,6 @@ if (comm_t) *comm_t += RAPtor_MPI_Wtime();
             printf("Max Iterations Reached.\n");
             printf("2 Norm of Residual: %lg\n\n", norm_r);
         }
-        else
-        {
-            printf("%d Iteration required to converge\n", iter);
-            printf("2 Norm of Residual: %lg\n\n", norm_r);
-        }
     }
 
     return;
@@ -246,12 +241,8 @@ if (comm_t) *comm_t += RAPtor_MPI_Wtime();
         if (iter == max_iter && rel_res > tol)
         {
             printf("Max Iterations Reached.\n");
+            printf("Relative Residual: %lg\n\n", res.back());
         }
-        else
-        {
-            printf("%d Iteration required to converge\n", iter);
-        }
-        printf("Relative Residual: %lg\n\n", res.back());
     }
 
     return;

@@ -95,8 +95,6 @@ void BiCGStab(CSRMatrix* A, Vector& x, Vector& b, std::vector<double>& res, doub
 
 	if (norm_r < tol)
 	{
-            printf("%d Iterations Required to Converge.\n", iter);
-            printf("2 Norm of Residual: %.15f\n\n", norm_r);
 	    return;
 
        	}

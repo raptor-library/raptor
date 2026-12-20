@@ -118,11 +118,6 @@ void BiCGStab(ParCSRMatrix* A, ParVector& x, ParVector& b, std::vector<double>& 
             printf("Max Iterations Reached.\n");
             printf("2 Norm of Residual: %lg\n\n", norm_r);
         }
-        else
-        {
-            printf("%d Iteration required to converge\n", iter-1);
-            printf("2 Norm of Residual: %lg\n\n", norm_r);
-        }
     }
 }
 
@@ -225,11 +220,6 @@ void SeqInner_BiCGStab(ParCSRMatrix* A, ParVector& x, ParVector& b, std::vector<
             printf("Max Iterations Reached.\n");
             printf("2 Norm of Residual: %lg\n\n", norm_r);
         }
-        else
-        {
-            printf("%d Iteration required to converge\n", iter-1);
-            printf("2 Norm of Residual: %lg\n\n", norm_r);
-        }
     }
 
     return;
@@ -279,6 +269,8 @@ void Pre_BiCGStab(ParCSRMatrix* A, ParVector& x, ParVector& b, ParMultilevel *ml
     p.resize(b.global_n, b.local_n);
     Ap.resize(b.global_n, b.local_n);
     As.resize(b.global_n, b.local_n);
+    p_hat.resize(b.global_n, b.local_n);
+    s_hat.resize(b.global_n, b.local_n);
 
     // BEGIN ALGORITHM
     // r0 = b - A * x0
@@ -358,11 +350,6 @@ void Pre_BiCGStab(ParCSRMatrix* A, ParVector& x, ParVector& b, ParMultilevel *ml
         if (iter == max_iter)
         {
             printf("Max Iterations Reached.\n");
-            printf("2 Norm of Residual: %lg\n\n", norm_r);
-        }
-        else
-        {
-            printf("%d Iteration required to converge\n", iter-1);
             printf("2 Norm of Residual: %lg\n\n", norm_r);
         }
     }
@@ -469,11 +456,6 @@ void SeqNorm_BiCGStab(ParCSRMatrix* A, ParVector& x, ParVector& b, std::vector<d
             printf("Max Iterations Reached.\n");
             printf("2 Norm of Residual: %lg\n\n", norm_r);
         }
-        else
-        {
-            printf("%d Iteration required to converge\n", iter-1);
-            printf("2 Norm of Residual: %lg\n\n", norm_r);
-        }
     }
 
     return;
@@ -576,11 +558,6 @@ void SeqInnerSeqNorm_BiCGStab(ParCSRMatrix* A, ParVector& x, ParVector& b, std::
         if (iter == max_iter)
         {
             printf("Max Iterations Reached.\n");
-            printf("2 Norm of Residual: %lg\n\n", norm_r);
-        }
-        else
-        {
-            printf("%d Iteration required to converge\n", iter-1);
             printf("2 Norm of Residual: %lg\n\n", norm_r);
         }
     }
@@ -721,11 +698,6 @@ void PI_BiCGStab(ParCSRMatrix* A, ParVector& x, ParVector& b, std::vector<double
         if (iter == max_iter)
         {
             printf("Max Iterations Reached.\n");
-            printf("2 Norm of Residual: %lg\n\n", norm_r);
-        }
-        else
-        {
-            printf("%d Iteration required to converge\n", iter-1);
             printf("2 Norm of Residual: %lg\n\n", norm_r);
         }
     }
@@ -882,11 +854,6 @@ void PrePI_BiCGStab(ParCSRMatrix* A, ParVector& x, ParVector& b, std::vector<dou
         if (iter == max_iter)
         {
             printf("Max Iterations Reached.\n");
-            printf("2 Norm of Residual: %lg\n\n", norm_r);
-        }
-        else
-        {
-            printf("%d Iteration required to converge\n", iter-1);
             printf("2 Norm of Residual: %lg\n\n", norm_r);
         }
     }
