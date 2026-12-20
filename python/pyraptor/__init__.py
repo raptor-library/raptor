@@ -7,6 +7,8 @@ from ._raptor import (
     ParVector, ParCSRMatrix, laplacian_2d,
     # solvers
     ParLevel, ParMultilevel, ParRugeStubenSolver, ParSmoothedAggregationSolver,
+    # Krylov
+    CG, PCG, BiCGStab, Pre_BiCGStab,
     # options
     strength_t, Classical, Symmetric,
     coarsen_t, RS, CLJP, Falgout, PMIS, HMIS,

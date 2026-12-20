@@ -253,6 +253,31 @@ NB_MODULE(_raptor, m)
         })
         .def("get_residuals", &ParMultilevel::get_residuals);
 
+    // Krylov solvers
+    m.def("CG", [](ParCSRMatrix* A, ParVector& x, ParVector& b, double tol, int max_iter) {
+            std::vector<double> res;
+            CG(A, x, b, res, tol, max_iter);
+            return res;
+        }, nb::arg("A"), nb::arg("x"), nb::arg("b"), nb::arg("tol") = 1e-05, nb::arg("max_iter") = -1);
+
+    m.def("PCG", [](ParCSRMatrix* A, ParMultilevel* ml, ParVector& x, ParVector& b, double tol, int max_iter) {
+            std::vector<double> res;
+            PCG(A, ml, x, b, res, tol, max_iter);
+            return res;
+        }, nb::arg("A"), nb::arg("ml"), nb::arg("x"), nb::arg("b"), nb::arg("tol") = 1e-05, nb::arg("max_iter") = -1);
+
+    m.def("BiCGStab", [](ParCSRMatrix* A, ParVector& x, ParVector& b, double tol, int max_iter) {
+            std::vector<double> res;
+            BiCGStab(A, x, b, res, tol, max_iter);
+            return res;
+        }, nb::arg("A"), nb::arg("x"), nb::arg("b"), nb::arg("tol") = 1e-05, nb::arg("max_iter") = -1);
+
+    m.def("Pre_BiCGStab", [](ParCSRMatrix* A, ParVector& x, ParVector& b, ParMultilevel* ml, double tol, int max_iter) {
+            std::vector<double> res;
+            Pre_BiCGStab(A, x, b, ml, res, tol, max_iter);
+            return res;
+        }, nb::arg("A"), nb::arg("x"), nb::arg("b"), nb::arg("ml"), nb::arg("tol") = 1e-05, nb::arg("max_iter") = -1);
+
     nb::enum_<strength_t>(m, "strength_t")
         .value("Classical", Classical)
         .value("Symmetric", Symmetric)
