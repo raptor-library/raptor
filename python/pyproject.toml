@@ -1,0 +1,24 @@
+[build-system]
+requires = ["scikit-build-core>=0.10",
+            "nanobind>=3.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pyraptor"
+version = "1.0.0"
+description = "RAPtor Python"
+readme = "README.md"
+license = "BSD-2-Clause"
+requires-python = ">=3.9"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+examples = ["mpi4py", "scipy"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/raptor-library/raptor"
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+wheel.packages = ["pyraptor"]
