@@ -22,3 +22,8 @@ Homepage = "https://github.com/raptor-library/raptor"
 [tool.scikit-build]
 minimum-version = "build-system.requires"
 wheel.packages = ["pyraptor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# don't use .pytest_cache. mpiexec issues rewriting it
+addopts = "-p no:cacheprovider"
