@@ -5,12 +5,14 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 if (WITH_MPI)
     set(par_gallery_HEADERS
         gallery/par_stencil.hpp
+        gallery/par_skyscraper.hpp
         gallery/par_random.hpp
         gallery/par_matrix_IO.hpp
         gallery/par_matrix_market.hpp
         )
     set(par_gallery_SOURCES
         gallery/par_stencil.cpp
+        gallery/par_skyscraper.cpp
         gallery/par_random.cpp
         gallery/par_matrix_IO.cpp
         gallery/par_matrix_market.cpp

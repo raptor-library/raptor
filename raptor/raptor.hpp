@@ -51,6 +51,7 @@
 #include "gallery/random.hpp"
 #ifndef NO_MPI
     #include "gallery/par_stencil.hpp"
+    #include "gallery/par_skyscraper.hpp"
     #include "gallery/par_random.hpp"
 #endif
 
