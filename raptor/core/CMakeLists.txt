@@ -33,24 +33,27 @@ else ()
 endif()
 
 if (WITH_HIP)
-    set(hip_core_SOURCES core/hip/hip_matrix.cpp)
-    set(hip_core_HEADERS
-        core/hip/hip_matrix.hpp
-        core/hip/hip_error.hpp
-        core/hip/hip_memory.hpp
-        core/hip/hip_multivector.hpp
+    set(gpu_core_SOURCES core/hip/gpu_matrix.cpp core/hip/gpu_backend.cpp)
+    set(gpu_core_HEADERS
+        core/hip/gpu_backend.hpp
+        core/hip/gpu_matrix.hpp
+        core/hip/gpu_error.hpp
+        core/hip/gpu_memory.hpp
+        core/hip/gpu_multivector.hpp
+        core/hip/gpu_runtime.hpp
         )
     if (WITH_MPI)
-        list(APPEND hip_core_SOURCES core/hip/par_hip_matrix.cpp)
-        list(APPEND hip_core_HEADERS core/hip/par_hip_matrix.hpp core/hip/par_hip_multivector.hpp)
+        list(APPEND gpu_core_SOURCES core/hip/par_gpu_matrix.cpp)
+        list(APPEND gpu_core_HEADERS core/hip/gpu_solver.hpp
+                core/hip/par_gpu_matrix.hpp core/hip/par_gpu_multivector.hpp)
     endif()
-    set(hip_core_HEADERS ${hip_core_HEADERS} PARENT_SCOPE)
+    set(gpu_core_HEADERS ${gpu_core_HEADERS} PARENT_SCOPE)
 endif()
 
 set(core_SOURCES 
     core/vector.cpp
     core/matrix.cpp
-    ${hip_core_SOURCES}
+    ${gpu_core_SOURCES}
     ${par_core_SOURCES}
     PARENT_SCOPE
     )

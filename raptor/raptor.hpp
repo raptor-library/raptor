@@ -19,18 +19,18 @@
 #include "core/matrix.hpp"
 #include "core/vector.hpp"
 #ifdef USING_HIP
-    #include "core/hip/hip_matrix.hpp"
-    #include "core/hip/hip_multivector.hpp"
-    #include "util/linalg/hip_spmv.hpp"
-    #include "util/linalg/hip_spmm.hpp"
-    #include "util/linalg/hip_vector.hpp"
+    #include "core/hip/gpu_matrix.hpp"
+    #include "core/hip/gpu_multivector.hpp"
+    #include "util/linalg/gpu_spmv.hpp"
+    #include "util/linalg/gpu_spmm.hpp"
+    #include "util/linalg/gpu_vector.hpp"
     #ifdef USING_MPI
-        #include "core/hip/par_hip_matrix.hpp"
-        #include "core/hip/par_hip_multivector.hpp"
-        #include "util/linalg/par_hip_spmv.hpp"
-        #include "util/linalg/par_hip_spmm.hpp"
-        #include "util/linalg/par_hip_vector.hpp"
-        #include "util/linalg/par_hip_a_orthonormalize.hpp"
+        #include "core/hip/par_gpu_matrix.hpp"
+        #include "core/hip/par_gpu_multivector.hpp"
+        #include "util/linalg/par_gpu_spmv.hpp"
+        #include "util/linalg/par_gpu_spmm.hpp"
+        #include "util/linalg/par_gpu_vector.hpp"
+        #include "util/linalg/par_gpu_a_orthonormalize.hpp"
     #endif
 #endif
 #ifndef NO_MPI
@@ -98,8 +98,8 @@
 #include "krylov/cg.hpp"
 #include "krylov/par_cg.hpp"
 #if defined(USING_HIP) && defined(USING_MPI)
-    #include "krylov/par_hip_cg.hpp"
-    #include "krylov/par_hip_ecg.hpp"
+    #include "krylov/par_gpu_cg.hpp"
+    #include "krylov/par_gpu_ecg.hpp"
 #endif
 #include "krylov/bicgstab.hpp"
 #include "krylov/par_bicgstab.hpp"
