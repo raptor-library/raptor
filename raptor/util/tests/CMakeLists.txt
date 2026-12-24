@@ -12,6 +12,11 @@ add_test(RandomSpMVTest ./test_spmv_random)
 
 if (WITH_MPI)
     if (WITH_HIP)
+        add_executable(test_gpu_spmm test_gpu_spmm.cpp)
+        target_link_libraries(test_gpu_spmm raptor googletest)
+        add_test(NAME TestGpuSpMM
+            COMMAND ${MPIRUN} -n 1 ${HOST} $<TARGET_FILE:test_gpu_spmm>)
+
         add_executable(test_par_gpu_split test_par_gpu_split.cpp)
         target_link_libraries(test_par_gpu_split raptor googletest)
         add_test(NAME TestParGpuSplit
@@ -26,7 +31,7 @@ if (WITH_MPI)
         add_test(NAME TestParGpuAOrthonormalizeMPI
             COMMAND ${MPIRUN} -n ${TEST_COMM_SIZE} ${HOST} $<TARGET_FILE:test_par_gpu_a_orthonormalize>)
 
-        set_tests_properties(TestParGpuSplit TestParGpuSplitMPI
+        set_tests_properties(TestGpuSpMM TestParGpuSplit TestParGpuSplitMPI
             TestParGpuAOrthonormalize TestParGpuAOrthonormalizeMPI
             PROPERTIES SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]")
     endif()

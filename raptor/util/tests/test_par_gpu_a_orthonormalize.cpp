@@ -77,6 +77,14 @@ protected:
         {
             GpuCholeskyWorkspace solver(handle, {device_gram.get(), cols, cols});
             EXPECT_EQ(0, par_gpu_a_orthonormalize(solver, X, Q, AQ, MPI_COMM_WORLD));
+            if (in_place)
+            {
+                // Reuse the same workspace with Q^T A Q = I; Q and AQ should be unchanged
+                const std::array<double, cols * cols> identity{1.0, 0.0, 0.0, 1.0};
+                RAPTOR_GPU_CHECK(gpu_memcpy_with_stream(device_gram.get(), identity.data(),
+                        identity.size() * sizeof(double), gpu_memcpy_host_to_device, stream));
+                EXPECT_EQ(0, par_gpu_a_orthonormalize(solver, Q, Q, AQ, MPI_COMM_WORLD));
+            }
         }
 
         if (rows > 0)
@@ -118,12 +126,18 @@ protected:
     }
 };
 
+TEST(GpuCholeskyWorkspaceTest, EmptyGramNeedsNoDevice)
+{
+    GpuCholeskyWorkspace solver(nullptr, {});
+    EXPECT_EQ(0, solver.factor_upper());
+}
+
 TEST_F(ParGpuAOrthonormalizeTest, AOrthonormalizeProducesSeparateQ)
 {
     check_orthonormalization(false);
 }
 
-TEST_F(ParGpuAOrthonormalizeTest, AOrthonormalizeWorksInPlaceWithEmptyRanks)
+TEST_F(ParGpuAOrthonormalizeTest, AOrthonormalizeReusesWorkspaceInPlaceWithEmptyRanks)
 {
     check_orthonormalization(true);
 }
