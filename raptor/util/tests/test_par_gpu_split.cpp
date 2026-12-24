@@ -73,6 +73,16 @@ TEST_F(ParGpuSplitTest, SplitHandlesEmptyRanks)
     check_split(rank == 0 ? 0 : 2, rank == 0 ? 2 : 0, {1, 2});
 }
 
+TEST(ParGpuSplitValidationTest, SplitRejectsNonpositiveColumns)
+{
+    for (int cols : {0, -1})
+    {
+        const ParGpuMultiVectorView W({nullptr, 0, cols}, 2, 2);
+        EXPECT_THROW(par_gpu_split(nullptr, W, nullptr), std::invalid_argument)
+                << "cols = " << cols;
+    }
+}
+
 TEST(ParGpuSplitValidationTest, SplitRejectsMoreColumnsThanGlobalRows)
 {
     const ParGpuMultiVectorView W({nullptr, 0, 3}, 2, 2);
