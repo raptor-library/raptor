@@ -76,3 +76,33 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: false
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install cmake libopenmpi-dev openmpi-bin liblapack-dev
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and install RAPtor
+        run: |
+          cmake -Bbuild -DCMAKE_BUILD_TYPE=Release \
+                -DBUILD_EXAMPLES=OFF -DENABLE_UNIT_TESTS=OFF \
+                -DCMAKE_INSTALL_PREFIX=$HOME/raptor-install \
+                -DMPI_C_COMPILER=/usr/bin/mpicc.openmpi \
+                -DMPI_CXX_COMPILER=/usr/bin/mpicxx.openmpi
+          cmake --build build --parallel
+          cmake --install build
+      - name: Install pyraptor
+        run: CMAKE_PREFIX_PATH=$HOME/raptor-install pip install "./python[test]"
+      - name: Test pyraptor
+        run: |
+          mpiexec -n 1 python -m pytest python/tests
+          mpiexec -n 4 python -m pytest python/tests
