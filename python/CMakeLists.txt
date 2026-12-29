@@ -15,4 +15,4 @@ target_link_libraries(_raptor PRIVATE raptor::raptor)
 # Find libraptor
 set_target_properties(_raptor PROPERTIES INSTALL_RPATH_USE_LINK_PATH TRUE)
 
-install(TARGETS _raptor LIBRARY DESTINATION pyraptor)
+install(TARGETS _raptor LIBRARY DESTINATION raptorpy)

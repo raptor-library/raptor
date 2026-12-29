@@ -4,10 +4,11 @@ requires = ["scikit-build-core>=0.10",
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "pyraptor"
+name = "raptorpy"
 version = "1.0.0"
 description = "RAPtor Python"
 readme = "README.md"
+keywords = ["algebraic multigrid", "AMG", "MPI", "sparse", "solver"]
 license = "BSD-2-Clause"
 requires-python = ">=3.9"
 dependencies = ["numpy"]
@@ -21,7 +22,7 @@ Homepage = "https://github.com/raptor-library/raptor"
 
 [tool.scikit-build]
 minimum-version = "build-system.requires"
-wheel.packages = ["pyraptor"]
+wheel.packages = ["raptorpy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

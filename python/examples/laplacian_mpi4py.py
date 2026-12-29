@@ -3,7 +3,7 @@
 mpiexec -n 4 python laplacian_mpi4py.py
 """
 from mpi4py import MPI
-import pyraptor as raptor
+import raptorpy as raptor
 
 comm = MPI.COMM_WORLD
 

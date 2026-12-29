@@ -2,7 +2,7 @@
 
 mpiexec -n 4 python amg_parameter_example.py
 """
-import pyraptor as raptor
+import raptorpy as raptor
 
 A = raptor.laplacian_2d(100)
 

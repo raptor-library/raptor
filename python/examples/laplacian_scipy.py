@@ -4,7 +4,7 @@ mpiexec -n 4 python laplacian_scipy.py
 """
 import numpy as np
 import scipy.sparse as sp
-import pyraptor as raptor
+import raptorpy as raptor
 
 # 2D Laplacian (5-point) on an n x n grid (every rank builds the full matrix and keeps the local part)
 n = 100

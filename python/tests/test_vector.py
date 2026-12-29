@@ -1,6 +1,6 @@
 import numpy as np
 
-import pyraptor as raptor
+import raptorpy as raptor
 
 
 def test_vector():

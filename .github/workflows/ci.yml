@@ -100,9 +100,9 @@ jobs:
                 -DMPI_CXX_COMPILER=/usr/bin/mpicxx.openmpi
           cmake --build build --parallel
           cmake --install build
-      - name: Install pyraptor
+      - name: Install raptorpy
         run: CMAKE_PREFIX_PATH=$HOME/raptor-install pip install "./python[test]"
-      - name: Test pyraptor
+      - name: Test raptorpy
         run: |
           mpiexec -n 1 python -m pytest python/tests
           mpiexec -n 4 python -m pytest python/tests

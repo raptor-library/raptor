@@ -4,17 +4,17 @@
 
 ## Install
 
-Install RAPtor first, then install `pyraptor` into a virtual environment:
+Install RAPtor first, then install `raptorpy` into a virtual environment:
 
 ```bash
-python -m venv pyraptor && . pyraptor/bin/activate
+python -m venv .venv && . .venv/bin/activate
 CMAKE_PREFIX_PATH=/path/to/raptor/install pip install ./python
 ```
 
 ## Example
 
 ```python
-import pyraptor as raptor
+import raptorpy as raptor
 
 A = raptor.laplacian_2d(100)
 
@@ -63,4 +63,4 @@ mpiexec -n 4 python -m pytest python/tests
   `solve` and the Krylov solvers.
   `print(ml)` is fine on just one rank (the global has been done in setup)
 - RAPtor uses `MPI_COMM_WORLD`.  mpi4py can be imported before or after
-  `pyraptor`.
+  `raptorpy`.

@@ -1,4 +1,4 @@
-import pyraptor as raptor
+import raptorpy as raptor
 
 
 def test_krylov():

@@ -3,7 +3,7 @@
 mpiexec -n 4 python laplacian_numpy.py
 """
 import numpy as np
-import pyraptor as raptor
+import raptorpy as raptor
 
 A = raptor.laplacian_2d(100)
 
