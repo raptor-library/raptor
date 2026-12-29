@@ -1,0 +1,30 @@
+[build-system]
+requires = ["scikit-build-core>=0.10",
+            "nanobind>=3.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "raptorpy"
+version = "1.0.0"
+description = "RAPtor Python"
+readme = "README.md"
+keywords = ["algebraic multigrid", "AMG", "MPI", "sparse", "solver"]
+license = "BSD-2-Clause"
+requires-python = ">=3.9"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+examples = ["mpi4py", "scipy"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/raptor-library/raptor"
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+wheel.packages = ["raptorpy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# don't use .pytest_cache. mpiexec issues rewriting it
+addopts = "-p no:cacheprovider"
