@@ -8,6 +8,9 @@ set(examples benchmark_spmv)
 set(mfem_examples)
 
 if (WITH_MPI)
+    if (WITH_HIP)
+        list(APPEND examples benchmark_par_gpu_ecg)
+    endif()
     list(APPEND examples
         benchmark_setup benchmark_solve coo_example csr_example example
         matop_example)

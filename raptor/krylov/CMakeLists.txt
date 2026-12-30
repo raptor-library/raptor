@@ -18,6 +18,13 @@ else()
     set(par_krylov_HEADERS
         )
 endif()
+
+if (WITH_HIP AND WITH_MPI)
+    list(APPEND par_krylov_SOURCES krylov/par_gpu_cg.cpp)
+    list(APPEND par_krylov_HEADERS krylov/par_gpu_cg.hpp)
+    list(APPEND par_krylov_SOURCES krylov/par_gpu_ecg.cpp)
+    list(APPEND par_krylov_HEADERS krylov/par_gpu_ecg.hpp)
+endif()
  
 set(krylov_HEADERS
     krylov/cg.hpp
